@@ -26,7 +26,7 @@ export const about = {
     },
     {
       label: 'Education',
-      value: 'Technology degree (CST) in Big Data for Agribusiness, Fatec Shunji Nishimura (expected Nov 2026)',
+      value: 'Technologist Degree in Big Data for Agribusiness, Fatec Shunji Nishimura (01/2024 to 12/2026)',
     },
     {
       label: 'Focus',

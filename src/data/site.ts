@@ -22,30 +22,27 @@ export const site = {
    * The recruiter smell test, in one line: where, which timezone, and how
    * reachable, so nobody has to email to find out.
    */
-  availability: 'Brazil (GMT-3) · Remote-ready, any time zone · Open to remote roles',
+  availability: 'Brazil (GMT-3) · Remote-ready · Open to remote roles',
 
   /**
    * Hero proof strip. Three numbers, each defended by a record in the index or
-   * by a line in the timeline.
+   * by a line in the timeline — business and user impact, not test counts.
    */
   heroStats: [
     {
-      value: '3rd of 1,300+',
+      value: '~66x',
       label:
-        'A soil-reading app I built placed 3rd at the 16th FETEPS 2025, a state science fair; its paper was accepted and presented as a poster at the ICPA/ConBAP 2026 precision-agriculture conference.',
+        'Cut project idea-validation cost from ~R$200K over ~6 months to ~R$3K in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
     },
     {
-      value: '+51.9%',
+      value: '20% → 0%',
       label:
-        'Macro-F1 gain after a fine-tuning run that came out worse than its baseline, once error analysis traced the failure to the wrong starting model rather than the wrong settings.',
+        'Co-led the fix that cut wrong-part returns from ~20% to 0% across 150+ dealers (beating a 6% Six Sigma target), avoiding ~R$100 to 135K in freight in 1H/2026.',
     },
     {
-      // Source: LukeSantossz/sb100_agents README.md (commit 92fc9a1, 2026-08-29):
-      // "370 passing tests and 90 percent line coverage over the modules listed
-      // under [tool.coverage.run]". Line coverage, not branch; CI floor is 23%.
-      value: '370 tests',
+      value: '96.7% TPR',
       label:
-        'Line coverage of 90% across the measured modules of a FAPESP-funded question-answering agent that scores its own confidence in every answer.',
+        'Calibrated a FAPESP soil-fertility RAG agent domain gate to 96.7% TPR / 3.3% FPR over 120 labeled questions so it answers only inside its domain.',
     },
   ],
 
