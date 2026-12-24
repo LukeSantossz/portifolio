@@ -106,9 +106,16 @@ const RULES = [
       // may use whatever reads best, so skip the line when it is one.
       if (/^\s*(\/\/|\*|\/\*|<!--|-->)/.test(line)) return null;
       for (const title of DASH_ALLOWED_TITLES) line = line.replaceAll(title, '');
+      // An en dash is allowed only inside a date range: a month/year, a bare
+      // year, or "Present" on each side (e.g. "Nov 2024 \u2013 Jun 2026",
+      // "Sep 2026 \u2013 Present", "2025 \u2013 2026"). Strip those before testing so
+      // the em dash and every other en dash still fail the gate.
+      const DATE_TOKEN = '(?:[A-Z][a-z]{2}\\s+\\d{4}|\\d{4}|Present)';
+      const dateRange = new RegExp(`${DATE_TOKEN}\\s*\u2013\\s*${DATE_TOKEN}`, 'g');
+      line = line.replace(dateRange, '');
       const hit = line.match(/[\u2013\u2014]|&mdash;|&ndash;/);
       return hit
-        ? `"${hit[0]}" is an em or en dash, use a comma, a colon, parentheses or a new sentence`
+        ? `"${hit[0]}" is an em or en dash outside a date range, use a comma, a colon, parentheses or a new sentence`
         : null;
     },
   },

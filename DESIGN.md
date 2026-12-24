@@ -62,9 +62,9 @@ color in a palette.
 **Every place the accent appears (the full count, so it stays countable):**
 1. Primary button fill (`.btn-primary`) and its hover state — the one CTA job.
 2. The hero availability dot — one critical highlight ("I am reachable now").
-3. The hero's dimension-line proof strip — the numbered tags (`01`/`02`/`03`) and the ruler
-   the three proof figures sit on. This is the signature moment, and it reuses the accent's
-   own referent: these *are* the red marks on the drawing.
+3. The hero's dimension-line proof strip — the numbered tags (`01`/`02`/`03`) on the three
+   proof figures. This is the signature moment, and it reuses the accent's own referent:
+   these *are* the red marks on the drawing.
 4. The keyboard focus ring and the contact form's focus border — accessibility-critical
    state, not decoration; invisible to a mouse user.
 5. Inline links inside long-form blog prose — the one place body copy needs a
@@ -110,10 +110,9 @@ genuine extreme, spent in exactly one place per page (the display headline), nev
 default for "heading."
 
 Optical tracking stays negative on display (−0.03em to −0.04em) and ~0 on body. No
-tracked-out uppercase mono micro-labels anywhere — the one place round 2 uses mono outside
-metrics is the ruler-tick row under the hero (plain numerals, no letter-spacing, no
-uppercase text), which is numerals doing the sanctioned "mono for a column of numbers" job,
-not a label.
+tracked-out uppercase mono micro-labels anywhere — mono is reserved for metrics, dates and
+tags, plus the hero proof strip's `01`/`02`/`03` callout numbers, never for a narrative
+label.
 
 ## Grid
 
@@ -130,9 +129,8 @@ rather than implicit:
   "everything starts at the same left edge with the same rhythm," round 1's other named
   layout complaint.
 - **The hero's signature moment**: a 1px ruler spans the full width under the three proof
-  figures, with a row of mono column numbers (01–12, hidden below `md`) running beneath it.
-  Each proof figure drops a 1px leader tick to that ruler (`align-items: end` keeps every
-  figure's baseline level regardless of caption length), so the three numbers are
+  figures. Each proof figure drops a 1px leader tick to that ruler (`align-items: end` keeps
+  every figure's baseline level regardless of caption length), so the three numbers are
   *dimensioned off the grid* — callouts on a drawing — rather than boxed into the uniform
   hairline cards round 1 used. Only this one device uses the "exposed ruler" idea; it isn't
   repeated elsewhere on the page, so it stays a signature moment instead of a motif.
@@ -203,8 +201,8 @@ Three working engineer portfolios this system draws from directly (screenshots i
 - The accent has a countable job list (see Color) — before adding a new accent usage, count
   how many places it already appears; if the answer isn't "this is the CTA or the one
   critical highlight," it doesn't get the accent.
-- No tracked-out mono micro-labels on every piece of text — mono is for metrics, dates, tags
-  and the ruler's column numerals, not narration.
+- No tracked-out mono micro-labels on every piece of text — mono is for metrics, dates and
+  tags, not narration.
 - Four type sizes, two weights far apart (400/700) plus one genuine extreme (800) reserved
   for the single display headline per page — never a third intermediate weight.
 

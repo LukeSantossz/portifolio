@@ -1,6 +1,7 @@
 ---
 title: "When Fine-Tuning Made It Worse: Diagnosing a Failed Training Run"
 tagline: "A fine-tuning run that came out worse than its starting point, the error analysis that explained why, and the pivot that turned it into a 51.9% gain."
+outcome: "The pivot after a failed fine-tuning run delivered a 51.9% relative F1 gain concentrated in the rarest categories, plus a 4.1x faster Rust cleaning tool."
 domain: "NLP & LLMs"
 kind: "personal"
 metric: "+51.9% macro F1"
@@ -11,7 +12,7 @@ approach: "I started from RoBERTa in a version already specialized for Twitter a
 alternatives: "The tempting move after a bad result is to keep adjusting the learning rate and batch size, but that treats a structural problem as a tuning problem and would have burned days. Comparing against the starting model's own published score was the other shortcut, and a score published by a model's authors is not a baseline you earned; the honest comparison is a classifier trained on the frozen model's features, which is what I used."
 result: "After the pivot, the fine-tuned model reaches 0.887 macro F1 against a frozen-features baseline at 0.584 on the 2,000-row dair-ai/emotion test split, a 51.9 percent relative gain concentrated in the rarest categories. The effect of balancing those categories was reported as a controlled with-and-without ablation, not assumed. The Rust cleaning tool runs 4.1 times faster than the Python version at a million tweets, 2.832 seconds down to 0.694, with output parity checked at three sizes. The failed run is kept under a release tag rather than deleted."
 evaluation: "Macro F1 weights every category equally regardless of frequency, which is why the gain concentrates in the rarest ones. One preprocessing contract is shared by the training tokenizer, the baseline, batch inference and the Rust tool, with byte-identical fixtures in both languages, so none of the four can drift apart unnoticed."
-retrospective: "The first attempt is the most useful part of this project, and I left it visible on purpose. I also retired the older speed figures once a change to the cleaning contract made them no longer apply, rather than leaving a flattering number the code no longer earned. The training outputs are not committed, so the reported scores rest on the recorded runs rather than on artifacts a reader can re-open."
+retrospective: "The training outputs are not committed, so the reported scores rest on the recorded runs rather than on artifacts a reader can re-open. The older speed figures were also retired once a change to the cleaning contract made them no longer apply."
 stack: ["Python", "Rust", "HuggingFace Transformers", "RoBERTa", "Polars", "Rayon", "scikit-learn", "PyTorch"]
 repoUrl: "https://github.com/LukeSantossz/tweet-sentiment-analysis"
 demoUrl: ""

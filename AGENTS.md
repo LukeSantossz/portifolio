@@ -36,7 +36,7 @@
 - Make each component earn its visual weight. Avoid generic SaaS card grids, decorative metric inflation, and duplicated section rhythms.
 - Use existing local SVG icons via `Icon.astro`; do not mix icon libraries. Add an icon only when it disambiguates an action, and retain its text label when the action is not universally obvious.
 - Use semantic landmarks and heading order. Every interactive control needs a visible keyboard focus state and a minimum practical touch target.
-- Public copy uses plain punctuation: no em or en dashes and no `&mdash;` / `&ndash;` entities. Use a comma, a colon, parentheses, or a new sentence instead. Code comments are out of scope. Section labels are words, not ordinals; the project index is the only numbering left in
+- Public copy uses plain punctuation: no em dashes, no `&mdash;` / `&ndash;` entities, and no en dash except inside a date range (e.g. "Nov 2024 – Jun 2026", "Sep 2026 – Present"), where it reads as "through." Use a comma, a colon, parentheses, or a new sentence instead everywhere else. Code comments are out of scope. Section labels are words, not ordinals; the project index is the only numbering left in
   public copy. Avoid contractions in public copy.
 
 ## Responsive and motion rules

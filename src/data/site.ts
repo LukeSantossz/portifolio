@@ -25,13 +25,13 @@ export const site = {
    * calibration, Python to all four roles.
    */
   valueStatement:
-    'Building production LLM agents, RAG systems, deterministic security gates, and evaluation harnesses in Python.',
+    'Building LLM agents, RAG systems, deterministic security gates, and evaluation harnesses in Python, from research prototypes to tools used by real teams.',
 
   /**
    * The recruiter smell test, in one line: where, which timezone, and how
    * reachable, so nobody has to email to find out.
    */
-  availability: 'Brazil (GMT-3) · Remote-ready · Open to remote roles',
+  availability: 'Brazil (UTC-3) · Open to remote roles',
 
   /**
    * Hero proof strip. Three numbers, each defended by a record in the index or
@@ -42,13 +42,13 @@ export const site = {
       eyebrow: 'Validation Cost',
       value: '~66x',
       label:
-        'Cut project idea-validation cost from ~R$200K over ~6 months to ~R$3K in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
+        '~66x cheaper: cut project idea-validation cost from ~R$200K (~US$35K) over ~6 months to ~R$3K (~US$530) in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
     },
     {
       eyebrow: 'Wrong-Part Returns',
       value: '20% → 0%',
       label:
-        'Co-led the fix that cut wrong-part returns from ~20% to 0% across 150+ dealers (beating a 6% Six Sigma target), avoiding ~R$100 to 135K in freight in 1H/2026.',
+        'Co-led the fix that cut wrong-part returns from ~20% to 0% across 150+ dealers (beating a 6% Six Sigma target), avoiding ~R$100 to 135K (~US$18K to 24K) in freight in 1H/2026.',
     },
     {
       eyebrow: 'RAG Domain Gate',

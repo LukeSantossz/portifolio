@@ -1,6 +1,7 @@
 ---
 title: "SmartB100: A RAG Agent for Agronomy That Knows When to Doubt Itself"
 tagline: "A research assistant for agronomy that scores how much to trust each answer, runs on self-hosted models, and works with no connection."
+outcome: "Domain gate calibrated to 96.7% TPR at 3.3% FPR, and a confidence layer that gives every answer a 0 to 1 trust score on local open-weight models."
 domain: "LLM Agents & RAG"
 kind: "research"
 # Source: LukeSantossz/sb100_agents README.md @ 92fc9a1 (2026-08-29): "370 passing tests and 90 percent line coverage over the modules listed under [tool.coverage.run]".
@@ -12,11 +13,11 @@ approach: "Rather than a right or wrong flag, I built a confidence detector on s
 alternatives: "A binary hallucination flag was quicker, but it tells the reader nothing about how unsure the system is, so a shaky answer looks identical to a solid one. A paid hosted model with its own guardrails broke both the self-hosting and the offline requirement, and would have tied a public research project to a recurring bill it cannot guarantee paying."
 result: "The confidence layer is implemented and calibrated rather than running in production: it ships disabled by default. With it on, every answer carries a 0 to 1 score, and embedding, retrieval and answering all run on local open-weight models. Around it sit 370 automated tests at 90 percent line coverage of the measured modules, strict type checking and linting in the build, and fifteen written architecture decisions. The calibration evidence is committed as a fixture, so three tests fail the build if a safety default drifts."
 evaluation: "The headline measures the test suite, not the answers. The 90 percent is line coverage of the modules listed for measurement; the CI gate itself sits at 23 percent, with the evaluation, UI and database packages outside the measured scope. No answer-quality score appears anywhere in this record, because the evaluation harness has never been run. What is measured against data is the calibration: 120 labeled questions, twelve instrumented runs."
-retrospective: "The confidence check generates several answers per question, so accuracy and speed pull against each other. It sits behind a clean boundary so it can be split off and scaled later, but heavy traffic would need a rethink. The scoring step still defaults to a hosted verifier, so a fully local run means switching that provider explicitly. The evaluation harness, five stages and 60 tests, has never been run end to end."
+retrospective: "The confidence check generates several answers per question, so accuracy and speed pull against each other, and the scoring step still defaults to a hosted verifier, so a fully local run means switching that provider explicitly."
 stack: ["Python 3.12", "FastAPI", "Qdrant", "Ollama", "LangGraph", "Docker", "GitHub Actions", "pytest / mypy --strict"]
 repoUrl: "https://github.com/LukeSantossz/sb100_agents"
 demoUrl: ""
-period: "2025-2026"
+period: "2025 – 2026"
 featured: true
 order: 1
 ---

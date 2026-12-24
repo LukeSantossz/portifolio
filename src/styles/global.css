@@ -147,12 +147,31 @@ body {
 }
 
 .index-marker {
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition: color 0.25s ease;
 }
 
-/* Quarter turn on open. Cheap, and it is the only rotation on the site. */
-.index-row[open] .index-marker {
+.index-marker-icon {
+  transition: transform 0.25s ease;
+}
+
+/* Quarter turn on open. Cheap, and it is the only rotation on the site. Scoped
+   to the icon itself, not the "Read the full case" label beside it. */
+.index-row[open] .index-marker-icon {
   transform: rotate(45deg);
+}
+
+/* "Read the full case" / "Close case" swap on the native [open] state — no JS
+   needed, so the no-script path still gets the right label. */
+.index-row .when-open {
+  display: none;
+}
+
+.index-row[open] .when-closed {
+  display: none;
+}
+
+.index-row[open] .when-open {
+  display: inline;
 }
 
 @keyframes record-in {

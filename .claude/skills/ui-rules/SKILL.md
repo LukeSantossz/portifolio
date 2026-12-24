@@ -28,7 +28,8 @@ Enforcement checklist for `DESIGN.md`. If a change in this repo touches markup c
 ## Typography
 
 - Archivo for display, headings, body. IBM Plex Mono only for metrics, dates, and
-  technical tags (stack chips, version strings), plus the hero ruler's column numerals.
+  technical tags (stack chips, version strings), plus the hero proof strip's callout
+  numbers.
 - Four sizes, no fifth: Display, Heading, Body, Caption (see `DESIGN.md`). A one-off size
   between two steps is a sign the layout needs a different step, not a new token.
 - Two weights far apart — 400 and 700 — plus one genuine extreme, 800, reserved for the

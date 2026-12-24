@@ -6,24 +6,24 @@
 export const sections = {
   work: {
     label: 'Work',
-    title: 'The records, and what each one cost to get right',
+    title: 'Selected work',
     intro:
-      'Open any record below for the details. Each one carries the problem, what constrained it, the decision I made, what I rejected, the measured result with its methodology, and where it still falls short.',
+      'Each project opens to show the problem, the constraints, the approach, the result and the limitations.',
   },
 
   experience: {
     label: 'Experience',
-    title: 'Where the work happened',
+    title: 'Experience',
   },
 
   about: {
     label: 'About',
-    title: 'Background',
+    title: 'About',
   },
 
   contact: {
     label: 'Contact',
-    title: 'Get in touch',
+    title: 'Contact',
     intro:
       'I read everything that arrives here. If you are hiring for an AI or ML engineering role, tell me what the team is working on and what would make the first ninety days a success.',
     /** Framing for the secondary path, so the form stays the single primary. */

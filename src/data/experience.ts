@@ -30,7 +30,7 @@ export const timeline: TimelineItem[] = [
     role: 'Data & AI Assistant',
     org: 'Unipac (Grupo Jacto)',
     logo: '/logos/unipac.svg',
-    period: 'Sep 2026 to Present',
+    period: 'Sep 2026 – Present',
     location: 'Pompeia-SP, Brazil (Hybrid)',
     description:
       'Packaging and polymers manufacturer of Grupo Jacto. Built and hardened an internal multi-agent AI platform that generates software, currently in pre-production validation.',
@@ -49,7 +49,7 @@ export const timeline: TimelineItem[] = [
     role: 'AI Engineer',
     org: 'PM Accelerator',
     logo: '/logos/pm-accelerator-mask.png',
-    period: 'Jun 2026 to Aug 2026',
+    period: 'Jun 2026 – Aug 2026',
     location: 'Remote (Miami, FL, USA)',
     description:
       'U.S. AI product accelerator. Selected for Cohort 9 of its AI Engineer program, building an AI college-admissions advisor in an 8-contributor international team.',
@@ -65,14 +65,14 @@ export const timeline: TimelineItem[] = [
     role: 'After-Sales – Data & Automation',
     org: 'Jacto',
     logo: '/logos/jacto.svg',
-    period: 'Nov 2024 to Jun 2026',
+    period: 'Nov 2024 – Jun 2026',
     location: 'Pompeia, Brazil',
     description:
       'Global agricultural machinery manufacturer with 5,000+ employees and presence in 100+ countries.',
     highlights: [
-      'Co-led the fix that brought wrong-part returns from ~20% (2025) to 0% in 06/2026 across 150+ dealers, beating a 6% Six Sigma target and avoiding an estimated ~R$100 to 135K in freight in 1H/2026, with the manual approved across the dealer network.',
+      'Co-led the fix that brought wrong-part returns from ~20% (2025) to 0% in 06/2026 across 150+ dealers, beating a 6% Six Sigma target and avoiding an estimated ~R$100 to 135K (~US$18K to 24K) in freight in 1H/2026, with the manual approved across the dealer network.',
       'Automated data collection across 99 regional pages (Python, Selenium, pandas, RU→EN translation, Salesforce-ready output), saving up to 5 h/day (~25 to 100 h per collection).',
-      'Audited a 13,000+ part flow (~R$6.5M/semester); the resulting manual corrected >50% of discrepancies.',
+      'Audited a 13,000+ part flow (~R$6.5M/semester, ~US$1.1M); the resulting manual corrected >50% of discrepancies.',
       'Synchronized 4 systems (physical count, SAP, Salesforce, platform), cutting load time from 5 to 10 min to <1 min across 20+ validated improvements.',
       'Interpreted English-Portuguese at up to 3 international live events.',
     ],
@@ -81,7 +81,7 @@ export const timeline: TimelineItem[] = [
     kind: 'work',
     role: 'Software Engineer – Synapse Program',
     org: 'CIAg (Grupo Jacto)',
-    period: 'Feb 2024 to Oct 2024',
+    period: 'Feb 2024 – Oct 2024',
     location: 'Pompeia, Brazil',
     description:
       'Agro-innovation center of Grupo Jacto; Synapse is its applied-AI program for faculty and students.',
@@ -94,7 +94,7 @@ export const timeline: TimelineItem[] = [
     kind: 'education',
     role: 'Technology degree (CST) in Big Data for Agribusiness',
     org: 'Fatec Shunji Nishimura, Pompeia, São Paulo',
-    period: 'Jan 2024 to Dec 2026',
+    period: 'Jan 2024 – Dec 2026',
     location: 'Pompeia, Brazil',
     description:
       'A public applied-technology degree. Coursework covers machine learning, artificial intelligence, data structures, databases (SQL and NoSQL), APIs and microservices, cloud architecture, and statistics.',
