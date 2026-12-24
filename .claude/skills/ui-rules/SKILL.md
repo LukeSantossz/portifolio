@@ -10,22 +10,32 @@ Enforcement checklist for `DESIGN.md`. If a change in this repo touches markup c
 
 ## Color
 
-- Only the tokens in `DESIGN.md`'s Color table: `paper`, `surface`, `ink`, `slate`,
-  `hairline`, `accent`, `accent-hover`, `accent-tint`. No new hex literal in a component —
-  add a token first if one is genuinely missing.
-- The accent fills a surface in exactly two places: the primary button, and a critical
-  highlight called out by copy. Everywhere else, accent is text/border/focus-ring only.
-- No gradients, anywhere, for any reason.
+- Only the tokens in `DESIGN.md`'s Color table: `canvas`, `surface`, `ink`, `slate`,
+  `hairline`, `accent`, `accent-hover`, `accent-tint`, `alert`. No new hex literal in a
+  component — add a token first if one is genuinely missing.
+- The accent has a countable job list (see `DESIGN.md` Color): the primary button fill, the
+  hero availability dot, the hero's dimension-line proof strip, the focus ring / form focus
+  border, and inline blog-prose links. Before adding a new accent usage, count how many
+  places it already appears — if the answer isn't on that list, use `ink` instead (state
+  shown by weight, rotation, or underline, not color).
+- No gradients, anywhere, for any reason. No glassmorphism (`backdrop-blur` + translucent
+  fill) — the nav and subpage header are solid `bg-canvas` with a hairline border, not a
+  frosted sticky bar.
 - Every text/background pairing must clear WCAG AA (≥4.5:1). The primary button's white
-  text on accent fill measures 6.7:1 — verify any new fill/text pairing the same way before
-  shipping it, don't assume.
+  text on accent fill measures 5.4:1+, the accent as text on canvas clears 4.9:1 — verify
+  any new fill/text pairing the same way before shipping it, don't assume.
 
 ## Typography
 
 - Archivo for display, headings, body. IBM Plex Mono only for metrics, dates, and
-  technical tags (stack chips, version strings).
+  technical tags (stack chips, version strings), plus the hero ruler's column numerals.
 - Four sizes, no fifth: Display, Heading, Body, Caption (see `DESIGN.md`). A one-off size
   between two steps is a sign the layout needs a different step, not a new token.
+- Two weights far apart — 400 and 700 — plus one genuine extreme, 800, reserved for the
+  single display `<h1>` per page. Never a third intermediate weight (500/600): that reads as
+  indecision, not a decision. `font-medium`/`font-semibold` should not appear in this
+  codebase — use `font-normal`/`font-bold`, and `font-extrabold` only on a page's one
+  display headline.
 - Mono is never the default for a sentence, a label on every field, or a paragraph. If more
   than one or two mono-tracked micro-labels appear on one screen, that's the "tracked-out
   micro-label" tell — convert the extras to plain Archivo caption text.

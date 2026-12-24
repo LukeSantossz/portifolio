@@ -8,7 +8,7 @@ import { sections } from '../../data/sections.ts';
   <ol class="mt-12 divide-y divide-hairline border-y border-hairline">
     {timeline.map((item) => <li data-reveal class="grid gap-6 border border-transparent px-4 py-8 transition-colors hover:border-hairline hover:bg-surface md:grid-cols-[220px_1fr] md:gap-8 md:px-6 md:py-12">
       <div><p class="font-mono text-caption text-ink">{item.period}</p><p class="mt-2 text-caption text-slate">{item.location}</p>{item.logo && <img src={item.logo} alt="" loading="lazy" class="mt-6 h-8 max-w-32 object-contain object-left grayscale opacity-70" />}</div>
-      <div><h3 class="text-base font-semibold leading-tight tracking-tight text-ink">{item.role}</h3><p class="mt-1 text-base font-medium text-slate">{item.org}</p><p class="mt-3 max-w-[70ch] text-base leading-[1.6] text-slate">{item.description}</p>{item.highlights?.length && <ul class="mt-6 max-w-[78ch] space-y-3">{item.highlights.map((highlight) => <li class="grid grid-cols-[16px_1fr] gap-3 text-base leading-[1.6] text-slate"><span class="mt-3 h-1 w-1 rounded-full bg-slate" aria-hidden="true"></span><span>{highlight}</span></li>)}</ul>}</div>
+      <div><h3 class="text-base font-bold leading-tight tracking-tight text-ink">{item.role}</h3><p class="mt-1 text-base text-slate">{item.org}</p><p class="mt-3 max-w-[70ch] text-base leading-[1.6] text-slate">{item.description}</p>{item.highlights?.length && <ul class="mt-6 max-w-[78ch] space-y-3">{item.highlights.map((highlight) => <li class="grid grid-cols-[16px_1fr] gap-3 text-base leading-[1.6] text-slate"><span class="mt-3 h-1 w-1 rounded-full bg-slate" aria-hidden="true"></span><span>{highlight}</span></li>)}</ul>}</div>
     </li>)}
   </ol>
 </Section>

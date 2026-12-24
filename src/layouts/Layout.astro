@@ -55,8 +55,8 @@ const personSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Browser UI tint: the paper canvas, the site's one background. -->
-    <meta name="theme-color" content="#f8f7f4" />
+    <!-- Browser UI tint: the canvas, the site's one background. -->
+    <meta name="theme-color" content="#f2f3f5" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph -->
@@ -80,10 +80,10 @@ const personSchema = {
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema).replace(/</g, '\\u003c')} is:inline />
   </head>
-  <body class="min-h-screen bg-paper text-slate">
+  <body class="min-h-screen bg-canvas text-slate">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-paper"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-canvas"
     >
       Skip to content
     </a>

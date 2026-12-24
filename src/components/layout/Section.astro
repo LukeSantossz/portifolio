@@ -22,26 +22,27 @@ const { id, label, title, intro } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
-<section id={id} aria-labelledby={headingId} class="border-t border-hairline bg-paper">
+<section id={id} aria-labelledby={headingId} class="border-t border-hairline bg-canvas">
   <div class="mx-auto max-w-6xl px-6 py-12 md:py-24">
-    <header>
-      <p data-reveal class="font-sans text-caption font-medium text-slate">
+    <header class="md:grid md:grid-cols-12 md:gap-6">
+      <p class="font-sans text-caption font-normal text-slate md:col-span-2">
         {label}
       </p>
-      <h2
-        id={headingId}
-        data-reveal
-        class="mt-4 max-w-[18ch] font-sans text-heading font-semibold leading-[1.15] tracking-[-0.02em] text-ink"
-      >
-        {title}
-      </h2>
-      {
-        intro && (
-          <p data-reveal class="mt-6 max-w-[62ch] text-base leading-relaxed text-slate">
-            {intro}
-          </p>
-        )
-      }
+      <div class="md:col-span-8 md:col-start-3">
+        <h2
+          id={headingId}
+          class="max-w-[18ch] font-sans text-heading font-bold leading-[1.15] tracking-[-0.02em] text-ink"
+        >
+          {title}
+        </h2>
+        {
+          intro && (
+            <p class="mt-6 max-w-[62ch] text-base leading-relaxed text-slate">
+              {intro}
+            </p>
+          )
+        }
+      </div>
     </header>
 
     <slot />

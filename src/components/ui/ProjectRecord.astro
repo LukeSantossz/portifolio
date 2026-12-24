@@ -15,15 +15,15 @@ const moves = [
 <li>
   <details class="index-row" data-record>
     <summary class="grid cursor-pointer grid-cols-1 items-center gap-4 px-4 py-6 md:grid-cols-[minmax(0,1fr)_220px_32px] md:px-6">
-      <span class="grid grid-cols-[24px_1fr] gap-3"><span class="pt-1 font-mono text-caption text-slate" aria-hidden="true">{String(position).padStart(2, '0')}</span><span><span class="flex flex-wrap items-center gap-3"><span class="text-base font-semibold tracking-tight text-ink">{data.title}</span><span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{kind}</span></span><span class="mt-2 block max-w-[65ch] text-base leading-[1.6] text-slate">{data.tagline}</span></span></span>
-      <span class="font-mono text-base font-semibold text-ink md:text-right">{data.metric}{data.metricLabel && <span class="mt-1 block font-sans text-caption font-normal leading-snug text-slate">{data.metricLabel}</span>}</span>
+      <span class="grid grid-cols-[24px_1fr] gap-3"><span class="pt-1 font-mono text-caption text-slate" aria-hidden="true">{String(position).padStart(2, '0')}</span><span><span class="flex flex-wrap items-center gap-3"><span class="text-base font-bold tracking-tight text-ink">{data.title}</span><span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{kind}</span></span><span class="mt-2 block max-w-[65ch] text-base leading-[1.6] text-slate">{data.tagline}</span></span></span>
+      <span class="font-mono text-base font-bold text-ink md:text-right">{data.metric}{data.metricLabel && <span class="mt-1 block font-sans text-caption font-normal leading-snug text-slate">{data.metricLabel}</span>}</span>
       <span class="index-marker text-center text-base text-slate" aria-hidden="true"><Icon name="plus" size={18} /></span>
     </summary>
     <div class="grid gap-8 px-4 pb-8 md:grid-cols-[minmax(0,1.2fr)_minmax(240px,0.8fr)] md:px-6">
-      <div class="space-y-6">{moves.map((move) => <section><h3 class="text-caption font-semibold text-ink">{move.label}</h3><p class="mt-2 max-w-[68ch] text-base leading-[1.6] text-slate">{move.body}</p></section>)}</div>
+      <div class="space-y-6">{moves.map((move) => <section><h3 class="text-caption font-bold text-ink">{move.label}</h3><p class="mt-2 max-w-[68ch] text-base leading-[1.6] text-slate">{move.body}</p></section>)}</div>
       <aside class="space-y-6 md:border-l md:border-hairline md:pl-8">
         {data.period && <p class="text-caption text-slate">{data.period}</p>}
-        <div><h3 class="text-caption font-semibold text-ink">Stack</h3><ul class="mt-3 flex flex-wrap gap-2">{data.stack.map((tool) => <li class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{tool}</li>)}</ul></div>
+        <div><h3 class="text-caption font-bold text-ink">Stack</h3><ul class="mt-3 flex flex-wrap gap-2">{data.stack.map((tool) => <li class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{tool}</li>)}</ul></div>
         {data.repoUrl && <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><Icon name="github" size={16} />GitHub</a>}
       </aside>
     </div>

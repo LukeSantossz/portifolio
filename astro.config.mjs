@@ -10,4 +10,8 @@ export default defineConfig({
   site: 'https://lukesz-portifolio.vercel.app/',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
+  // The whole site shares one Tailwind-generated stylesheet (a few pages, one
+  // bundle) — inlining it removes a render-blocking network round trip
+  // instead of trading it for a cacheable external file nothing else reuses.
+  build: { inlineStylesheets: 'always' },
 });

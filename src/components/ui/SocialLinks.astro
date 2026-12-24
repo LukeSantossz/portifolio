@@ -7,10 +7,13 @@ interface Props {
   /** Show the platform name next to the mark. Used where scanning matters. */
   labeled?: boolean;
   /**
-   * 'boxed' (default): hairline-bordered icon buttons, used in the Footer and
-   * Contact. 'ghost': plain text links with a small icon and no border/fill,
-   * used beside the Hero's primary/secondary CTAs so they read as secondary
-   * paths rather than a third row of competing buttons.
+   * 'boxed' (default): plain icon links, used in Contact. 'ghost': plain text
+   * links with a small icon, used beside the Hero's primary/secondary CTAs so
+   * they read as secondary paths. Despite the name, neither variant draws a
+   * border or fill around the link — three identical bordered squares in a
+   * row read as the uniform-card template, so both stay borderless and rely
+   * on the icon + hover color for affordance; 'boxed' only means icon-only
+   * (no visible text label) rather than ghost's icon-plus-label row.
    */
   variant?: 'boxed' | 'ghost';
 }
@@ -39,13 +42,12 @@ const links = [
         rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
         aria-label={variant === 'ghost' || labeled ? undefined : link.label}
         class:list={[
-          'inline-flex items-center transition-colors',
+          'inline-flex items-center justify-center text-slate transition-colors hover:text-ink',
           variant === 'ghost'
-            ? 'min-h-11 gap-2 font-sans text-caption text-slate hover:text-accent'
-            : [
-                'justify-center border border-hairline bg-surface text-slate hover:border-accent hover:text-accent',
-                labeled ? 'h-10 gap-2 px-3 font-sans text-sm' : 'h-10 w-10',
-              ],
+            ? 'min-h-11 gap-2 font-sans text-caption'
+            : labeled
+              ? 'h-11 gap-2 px-3 font-sans text-sm'
+              : 'h-11 w-11',
         ]}
       >
         <Icon name={link.icon} size={variant === 'ghost' ? 16 : 18} />
