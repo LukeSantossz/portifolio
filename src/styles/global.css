@@ -1,42 +1,30 @@
 @import "tailwindcss";
 
 /* ----------------------------------------------------------------------------
-   Design tokens — "Crisp Editorial", light-surface system (see DESIGN.md).
-   Change a value here and it propagates across the whole site.
-   Tailwind v4 turns each token into utilities, e.g. --color-accent -> bg-accent.
-   Token names stay the "concrete-*" ramp from the previous dark system so every
-   existing component keeps resolving; only the values move to the new palette.
+   Design tokens — the "crisp editorial" system (see DESIGN.md). Change a value
+   here and it propagates across the whole site. Tailwind v4 turns each token
+   into a utility, e.g. --color-accent -> bg-accent / text-accent / border-accent.
 ---------------------------------------------------------------------------- */
 @theme {
-  --color-concrete-950: #f8f7f4; /* paper — page background */
-  --color-concrete-900: #ffffff; /* surface — elevated panels, inputs, hover rows */
-  --color-concrete-700: #e4e2dc; /* hairline — rules / dividers / borders */
-  --color-concrete-500: #52524e; /* slate — mono label text, 7.3:1 on paper */
-  --color-concrete-300: #52524e; /* slate — secondary/body text, 7.3:1 on paper */
-  --color-concrete-50: #111110; /* ink — primary text, 17.6:1 on paper */
+  --color-paper: #f8f7f4; /* canvas — page background */
+  --color-surface: #ffffff; /* elevated surface — cards, inputs, hover rows */
+  --color-ink: #111110; /* primary text — 17.6:1 on paper */
+  --color-slate: #52524e; /* secondary text — 7.3:1 on paper */
+  --color-hairline: #e4e2dc; /* borders / rules, never a drop shadow */
 
   /* The single chromatic signal. It marks the primary CTA and critical
-     highlights only and never fills a surface outside those two cases.
-     6.3:1 on paper as text; see DESIGN.md for the full rationale. */
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af; /* button/link hover state */
+     highlights only and never fills a surface outside those two cases. */
+  --color-accent: #1d4ed8; /* 6.3:1 on paper as text */
+  --color-accent-hover: #1e40af;
   --color-accent-tint: #eff6ff; /* soft highlight background, never body fill */
-
-  /* Same hue, held for the WebGL point cloud only (not text, not a text ratio). */
-  --color-accent-vivid: #1d4ed8;
 
   --color-alert: #b91c1c; /* form error text, 6:1 on paper */
 
-  /* Fluid type scale, unchanged from the previous pass — still used by Hero,
-     Work and Nav. --text-heading and --text-caption are the new fixed-size
-     steps from DESIGN.md's 4-step scale, introduced for this pass. */
-  --text-display: clamp(2.75rem, 9vw, 7rem); /* the name, once per page */
-  --text-headline: clamp(1.75rem, 4.5vw, 3rem); /* section headings */
-  --text-index: clamp(1.375rem, 3.2vw, 2.25rem); /* project index rows */
-  --text-lede: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem); /* opening paragraph */
-  --text-label: 0.6875rem; /* mono label, paired with tracking + uppercase */
-  --text-heading: 2rem; /* DESIGN.md Heading step — 32px / 1.15 / 600 */
-  --text-caption: 0.875rem; /* DESIGN.md Caption step — 14px / 1.45 / 400 */
+  /* Four steps, no fifth (DESIGN.md Typography). Body uses Tailwind's own
+     text-base/text-sm, which already land on 16px/14px. */
+  --text-display: clamp(3rem, 5vw, 3.5rem); /* 48–56px / 1.05 / 700 — the name, once per page */
+  --text-heading: 2rem; /* 32px / 1.15 / 600 — section headings */
+  --text-caption: 0.875rem; /* 14px / 1.45 / 400 — labels, dates, tags */
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -49,37 +37,16 @@ html {
 }
 
 body {
-  background-color: var(--color-concrete-950);
-  color: var(--color-concrete-300);
+  background-color: var(--color-paper);
+  color: var(--color-slate);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
-  color: var(--color-concrete-50);
-}
-
-/* ----------------------------------------------------------------------------
-   The column rule — one hairline running down the left edge of the content
-   column, from the wide breakpoint up. It is the only structural ornament on
-   the page: the index numbers hang off it, so it reads as an alignment guide
-   rather than decoration. Hidden below `lg`, where the column IS the viewport.
----------------------------------------------------------------------------- */
-.column-rule {
-  position: relative;
-}
-
-@media (min-width: 1024px) {
-  .column-rule::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 1px;
-    background: var(--color-concrete-700);
-  }
+  background-color: var(--color-accent-tint);
+  color: var(--color-ink);
 }
 
 /* ----------------------------------------------------------------------------
@@ -104,7 +71,7 @@ body {
 
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-concrete-900);
+  color: var(--color-surface);
 }
 
 .btn-primary:hover {
@@ -112,9 +79,9 @@ body {
 }
 
 .btn-secondary {
-  border-color: var(--color-concrete-700);
-  background: var(--color-concrete-900);
-  color: var(--color-concrete-50);
+  border-color: var(--color-hairline);
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .btn-secondary:hover {
@@ -134,17 +101,17 @@ body {
 }
 
 /* ----------------------------------------------------------------------------
-   Project index — the numbered rows in the Work section and the record each
+   Project index — the collapsed rows in the Work section and the record each
    one opens. Built on <details>, so with no JS and no motion the native
-   disclosure still works; the script only adds the coordinated timeline.
+   disclosure still works; the script in Work.astro only closes the other rows.
 ---------------------------------------------------------------------------- */
 .index-row {
-  border-top: 1px solid var(--color-concrete-700);
+  border-top: 1px solid var(--color-hairline);
   transition: background-color 0.25s ease;
 }
 
 .index-row:last-of-type {
-  border-bottom: 1px solid var(--color-concrete-700);
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .index-row > summary {
@@ -162,42 +129,27 @@ body {
 }
 
 .index-row:hover {
-  background: var(--color-concrete-900);
+  background: var(--color-surface);
 }
 
 .index-row[open] {
-  background: var(--color-concrete-900);
+  background: var(--color-surface);
 }
 
-/* The number turns accent while the row is open or being pointed at: the one
+/* The toggle turns accent while the row is open or being pointed at: the one
    place the accent does real work, marking which record is current. */
-.index-row:hover .index-number,
-.index-row[open] .index-number {
+.index-row:hover .index-marker,
+.index-row[open] .index-marker {
   color: var(--color-accent);
 }
 
-.index-number {
-  transition: color 0.25s ease;
+.index-marker {
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
-/* The title tracks slightly wider as the row opens, so the change of state is
-   legible without motion (it holds under prefers-reduced-motion too). */
-.index-row[open] .index-title {
-  letter-spacing: 0.01em;
-}
-
-.index-title {
-  transition: letter-spacing 0.25s ease;
-}
-
-/* The open/close glyph rotates a quarter turn. Cheap, and it is the only
-   rotation on the site. */
+/* Quarter turn on open. Cheap, and it is the only rotation on the site. */
 .index-row[open] .index-marker {
   transform: rotate(45deg);
-}
-
-.index-marker {
-  transition: transform 0.25s ease;
 }
 
 @keyframes record-in {
@@ -246,20 +198,11 @@ body {
 }
 
 .nav-link.is-current {
-  color: var(--color-concrete-50);
+  color: var(--color-ink);
 }
 
 .nav-link.is-current::after {
   transform: scaleX(1);
-}
-
-/* ----------------------------------------------------------------------------
-   Grain is retired: DESIGN.md bans decorative film grain outright. The markup
-   in Section.astro/Hero.astro still renders the div (aria-hidden, Pass 2 will
-   remove it); this rule keeps it from painting anything in the meantime.
----------------------------------------------------------------------------- */
-.bt-grain {
-  display: none;
 }
 
 /* High-contrast focus ring for every interactive element, site-wide. */
@@ -271,25 +214,6 @@ textarea:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
-}
-
-/* ----------------------------------------------------------------------------
-   Scroll reveal — the single motion implementation on the site.
-   The hidden state is one rule behind one class, so removing the class always
-   restores the page; the only inline style written is the stagger's
-   transition-delay, which hides nothing. An inline script in
-   Layout.astro arms the class before first paint and disarms it on a timer
-   unless src/scripts/reveal.ts has taken over, which means a module that never
-   loads cannot leave content hidden.
----------------------------------------------------------------------------- */
-html.reveal-ready [data-reveal]:not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-[data-reveal] {
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ----------------------------------------------------------------------------
@@ -307,132 +231,105 @@ html.reveal-ready [data-reveal]:not(.is-revealed) {
     scroll-behavior: auto !important;
   }
 
-  /* Never hold content in the pre-reveal state: the reveal script does not run
-     its hidden path under reduced motion, and this is the belt to that brace. */
-  html.reveal-ready [data-reveal]:not(.is-revealed) {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* ----------------------------------------------------------------------------
    Blog post typography — a scoped reading layer for rendered Markdown bodies
-   (`/blog/<slug>/`). No new tokens: it reuses the concrete ramp + accent, the
-   display face for headings and the mono face for code.
+   (`/blog/<slug>/`). No new tokens: it reuses the paper/ink/slate/hairline
+   palette and the accent, Archivo for headings and mono for code.
 ---------------------------------------------------------------------------- */
-.prose-terminal {
-  color: var(--color-concrete-300);
+.prose-editorial {
+  color: var(--color-slate);
   font-family: var(--font-sans);
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.prose-terminal > * + * {
-  margin-top: 1.25rem;
+.prose-editorial > * + * {
+  margin-top: 1.5rem;
 }
 
-.prose-terminal h2,
-.prose-terminal h3 {
-  color: var(--color-concrete-50);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-top: 2.5rem;
+.prose-editorial h2,
+.prose-editorial h3 {
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-top: 2rem;
 }
 
-.prose-terminal h2 {
-  font-size: 1.75rem;
+.prose-editorial h2 {
+  font-size: 2rem;
 }
 
-.prose-terminal h3 {
-  font-size: 1.3rem;
+.prose-editorial h3 {
+  font-size: 1rem;
 }
 
-.prose-terminal a {
+.prose-editorial a {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.prose-terminal strong {
-  color: var(--color-concrete-50);
+.prose-editorial strong {
+  color: var(--color-ink);
   font-weight: 600;
 }
 
-.prose-terminal ul,
-.prose-terminal ol {
+.prose-editorial ul,
+.prose-editorial ol {
   padding-left: 1.5rem;
 }
 
-.prose-terminal ul {
+.prose-editorial ul {
   list-style: none;
 }
 
-.prose-terminal ul > li {
+.prose-editorial ul > li {
   position: relative;
 }
 
-.prose-terminal ul > li::before {
-  content: "▸";
+.prose-editorial ul > li::before {
+  content: "—";
   position: absolute;
-  left: -1.25rem;
-  color: var(--color-accent);
+  left: -1.5rem;
+  color: var(--color-slate);
 }
 
-.prose-terminal ol {
+.prose-editorial ol {
   list-style: decimal;
 }
 
-.prose-terminal li + li {
+.prose-editorial li + li {
   margin-top: 0.5rem;
 }
 
-.prose-terminal blockquote {
-  border-left: 2px solid var(--color-accent);
+.prose-editorial blockquote {
+  border-left: 2px solid var(--color-hairline);
   padding-left: 1rem;
-  color: var(--color-concrete-300);
-  font-style: italic;
+  color: var(--color-slate);
 }
 
-/* Inline code + fenced blocks: mono on a raised concrete surface. */
-.prose-terminal code {
+/* Inline code + fenced blocks: mono on the surface color. */
+.prose-editorial code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--color-concrete-900);
-  border: 1px solid var(--color-concrete-700);
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
   padding: 0.1rem 0.35rem;
 }
 
-.prose-terminal pre {
-  background: var(--color-concrete-900);
-  border: 1px solid var(--color-concrete-700);
-  padding: 1.25rem;
+.prose-editorial pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  padding: 1.5rem;
   overflow-x: auto;
 }
 
-.prose-terminal pre code {
+.prose-editorial pre code {
   background: transparent;
   border: 0;
   padding: 0;
   font-size: 0.85rem;
-}
-
-/* ----------------------------------------------------------------------------
-   Card surface — the hard-bordered concrete panel behind each post on /blog/.
-   The editorial rebuild dropped this rule along with the project cards, which
-   left PostCard referencing a class that no longer existed.
----------------------------------------------------------------------------- */
-.surface-card {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  border: 2px solid var(--color-concrete-50);
-  background-color: var(--color-concrete-950);
-  color: var(--color-concrete-50);
-  padding: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .surface-card {
-    padding: 2rem;
-  }
 }

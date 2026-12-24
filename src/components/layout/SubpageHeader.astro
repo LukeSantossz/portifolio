@@ -1,37 +1,7 @@
 ---
 import { site } from '../../data/site.ts';
-
-interface Props {
-  // Which content rail this header sits above. The header always spans the same
-  // width as the content beneath it, so the wordmark never steps away from the
-  // first heading. 'wide' for the blog index and the 404, 'reading' for a post.
-  rail?: 'wide' | 'reading';
-}
-
+interface Props { rail?: 'wide' | 'reading'; }
 const { rail = 'wide' } = Astro.props;
 const railClass = rail === 'reading' ? 'max-w-3xl' : 'max-w-6xl';
-
-// A minimal, subpage-safe header for routes off the single-page landing (e.g.
-// /blog/*). The landing Nav uses `#section` anchors that only resolve on `/`,
-// so subpages get this instead: a home link + a link to the blog index.
 ---
-
-<header
-  class="sticky top-0 z-40 border-b border-concrete-700 bg-concrete-950/80 backdrop-blur-md"
->
-  <nav class={`mx-auto flex h-16 ${railClass} items-center justify-between px-6`}>
-    <a
-      href="/"
-      class="font-mono text-sm font-bold tracking-tight text-concrete-50"
-      aria-label={`${site.initials}, ${site.name}, home`}
-    >
-      {site.initials}
-    </a>
-    <a
-      href="/blog/"
-      class="nav-link inline-flex min-h-[24px] items-center font-mono text-label uppercase tracking-[0.25em] text-concrete-300 transition-colors hover:text-concrete-50"
-    >
-      Blog
-    </a>
-  </nav>
-</header>
+<header class="sticky top-0 z-40 border-b border-hairline bg-paper/95 backdrop-blur-sm"><nav class={`mx-auto flex h-16 ${railClass} items-center justify-between px-6`}><a href="/" class="min-h-11 inline-flex items-center font-sans text-base font-semibold text-ink" aria-label={`${site.name}, home`}>{site.name}</a><a href="/blog/" class="nav-link inline-flex min-h-11 items-center text-caption text-slate hover:text-ink">Writing</a></nav></header>

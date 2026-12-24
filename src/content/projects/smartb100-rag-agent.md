@@ -4,8 +4,8 @@ tagline: "A research assistant for agronomy that scores how much to trust each a
 domain: "LLM Agents & RAG"
 kind: "research"
 # Source: LukeSantossz/sb100_agents README.md @ 92fc9a1 (2026-08-29): "370 passing tests and 90 percent line coverage over the modules listed under [tool.coverage.run]".
-metric: "370 tests"
-metricLabel: "90% line coverage · FAPESP-funded research"
+metric: "96.7% TPR"
+metricLabel: "3.3% FPR · 120 labeled questions"
 problem: "Field technicians and farmers need answers buried in dense technical manuals. A chatbot will sometimes invent one and state it as confidently as a correct one, which is the worst failure when someone is about to act on it in the field. This system answers only from a fixed set of trusted manuals, through retrieval-augmented generation, built inside a FAPESP-funded research project where I worked as a volunteer researcher."
 constraints: "No budget for paid AI services, so retrieval and answering had to run on self-hosted models. It had to work without reliable internet, since that is where it is used. And every answer needed a trust signal a non-expert could read at a glance."
 approach: "Rather than a right or wrong flag, I built a confidence detector on semantic entropy (Farquhar et al.): ask the model the same question several times, group the answers that mean the same thing, and turn the disagreement into one score from 0 to 1, with a similarity cache cutting that pass from quadratic to one embedding call per sample. Answers adapt to beginner or specialist readers, over FastAPI, Qdrant and Ollama. I then replaced the agent's three guessed safety limits with measured ones: a sweep over 120 labeled questions set the topic filter at 96.7 percent true positives against 3.3 percent false positives, and twelve instrumented runs set the step and token ceilings."

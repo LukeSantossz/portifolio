@@ -19,6 +19,15 @@ export const site = {
   headline: 'AI Engineer | LLM Agents · RAG · AI Guardrails & Evaluation',
 
   /**
+   * One-sentence value statement under the hero subtitle. Each noun traces to
+   * a timeline entry: agents and the security gate to Unipac, RAG to PM
+   * Accelerator and the FAPESP project, evaluation to the FAPESP domain-gate
+   * calibration, Python to all four roles.
+   */
+  valueStatement:
+    'Building production LLM agents, RAG systems, deterministic security gates, and evaluation harnesses in Python.',
+
+  /**
    * The recruiter smell test, in one line: where, which timezone, and how
    * reachable, so nobody has to email to find out.
    */
@@ -30,16 +39,19 @@ export const site = {
    */
   heroStats: [
     {
+      eyebrow: 'Validation Cost',
       value: '~66x',
       label:
         'Cut project idea-validation cost from ~R$200K over ~6 months to ~R$3K in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
     },
     {
+      eyebrow: 'Wrong-Part Returns',
       value: '20% → 0%',
       label:
         'Co-led the fix that cut wrong-part returns from ~20% to 0% across 150+ dealers (beating a 6% Six Sigma target), avoiding ~R$100 to 135K in freight in 1H/2026.',
     },
     {
+      eyebrow: 'RAG Domain Gate',
       value: '96.7% TPR',
       label:
         'Calibrated a FAPESP soil-fertility RAG agent domain gate to 96.7% TPR / 3.3% FPR over 120 labeled questions so it answers only inside its domain.',

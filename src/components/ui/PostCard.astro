@@ -1,52 +1,7 @@
 ---
 import { formatDate } from '../../data/blog.ts';
-
-interface Props {
-  slug: string;
-  title: string;
-  description: string;
-  pubDate: Date;
-  tags?: string[];
-  minutes: number;
-}
-
+interface Props { slug: string; title: string; description: string; pubDate: Date; tags?: string[]; minutes: number; }
 const { slug, title, description, pubDate, tags = [], minutes } = Astro.props;
 const href = `/blog/${slug}/`;
 ---
-
-<article
-  class="surface-card group relative shadow-hard transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
->
-  <!-- Meta line: date · reading time -->
-  <p class="flex flex-wrap items-center gap-x-3 font-mono text-label uppercase tracking-[0.2em] text-concrete-300">
-    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-    <span aria-hidden="true" class="text-concrete-700">//</span>
-    <span class="text-accent">{minutes} min read</span>
-  </p>
-
-  <!-- Title (the card's primary link) -->
-  <h3 class="mt-4 font-sans text-xl font-semibold leading-[1.15] tracking-[-0.02em] text-concrete-50 md:text-2xl">
-    <a
-      href={href}
-      class="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
-    >
-      {title}
-    </a>
-  </h3>
-
-  <p class="mt-3 max-w-prose font-sans text-sm leading-relaxed text-concrete-300 md:text-base">
-    {description}
-  </p>
-
-  {
-    tags.length > 0 && (
-      <ul class="mt-auto flex flex-wrap gap-2 pt-6">
-        {tags.map((tag) => (
-          <li class="border border-concrete-700 px-2.5 py-1 font-mono text-xs text-concrete-300">
-            {tag}
-          </li>
-        ))}
-      </ul>
-    )
-  }
-</article>
+<article class="group relative h-full border-y border-hairline py-6 transition-colors hover:bg-surface"><p class="flex flex-wrap items-center gap-3 text-caption text-slate"><time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time><span aria-hidden="true">·</span><span>{minutes} min read</span></p><h2 class="mt-4 text-heading font-semibold leading-[1.15] tracking-tight text-ink"><a href={href} class="after:absolute after:inset-0 after:content-['']">{title}</a></h2><p class="mt-3 max-w-prose text-base leading-[1.6] text-slate">{description}</p>{tags.length > 0 && <ul class="mt-6 flex flex-wrap gap-2">{tags.map((tag) => <li class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{tag}</li>)}</ul>}</article>
