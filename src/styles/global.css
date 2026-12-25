@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* Metric-adjusted fallback for Archivo Variable: while the webfont is
+   loading (font-display: swap), browsers substitute Noto Sans on Linux,
+   which is wider and has different vertical metrics than Archivo. That
+   mismatch rewraps headings/paragraphs when Archivo swaps in, causing a
+   CLS spike. Sizing this fallback to Archivo's metrics keeps the layout
+   stable across the swap; local() must say "Noto Sans Regular", not
+   "Noto Sans", or Chrome fails to resolve it and the override is a no-op. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Noto Sans Regular");
+  size-adjust: 94%;
+  ascent-override: 87.8%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 /* ----------------------------------------------------------------------------
    Design tokens — "Swiss Grid, Engineered" (see DESIGN.md). Change a value
    here and it propagates across the whole site. Tailwind v4 turns each token
@@ -28,7 +44,7 @@
   --text-heading: 2rem; /* 32px / 1.15 / 700 — section headings */
   --text-caption: 0.875rem; /* 14px / 1.45 / 400 — labels, dates, tags */
 
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
