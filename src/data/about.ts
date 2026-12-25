@@ -22,7 +22,7 @@ export const about = {
   facts: [
     {
       label: 'Based in',
-      value: 'Brazil (GMT-3) · remote-ready, any time zone · open to remote roles',
+      value: 'Brazil (UTC-3) · flexible hours · open to remote roles, contract and freelance',
     },
     {
       label: 'Education',

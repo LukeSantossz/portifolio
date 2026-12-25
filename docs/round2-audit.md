@@ -624,3 +624,72 @@ Re-verified after both fixes:
   unchanged from the prior round — the tagline line's added `text-slate` class does not
   trigger a new `editorial_palette` hit on that line, so the file stays at a score of 4
   and the project stays at the ≤35 budget.
+
+## Round 4: How I work block
+
+### What changed
+
+- `src/data/sections.ts`: added `sections.contact.howIWorkLabel` ("How I work") and
+  `sections.contact.howIWork` (4 plain lines, below) to the existing `contact` object. Also
+  changed `sections.contact.closing` (see "Closing line" below).
+- `src/components/sections/Contact.astro`: rendered the new block as the first child of the
+  left column (`<div data-reveal class="space-y-8">`), above the email/social links — a
+  caption heading plus a hairline-divided `<ul>`, each `<li>` `text-base leading-[1.6]
+  text-slate` (matching the body-text color used by every other plain line on the page:
+  About's paragraphs, Experience's highlights, Hero's value line). No new card, border, or
+  icon; `divide-y divide-hairline border-y border-hairline` on the list, same convention as
+  About's facts `<dl>`.
+- `src/data/about.ts`: changed the About "Based in" fact (see "About line" below).
+
+### Engagements copy added (`sections.ts`, `contact.howIWork`)
+
+1. "Based in Brazil (UTC-3), flexible on hours and open to overlapping with US and European
+   time zones."
+2. "Async-first written communication in English."
+3. "Open to full-time remote roles, contract and freelance engagements."
+4. "Work: LLM agents, RAG, and security and evaluation gates."
+
+Caption heading above the list: "How I work".
+
+### About line
+
+before: `'Brazil (GMT-3) · remote-ready, any time zone · open to remote roles'`
+after: `'Brazil (UTC-3) · flexible hours · open to remote roles, contract and freelance'`
+
+Brings the About fact in line with the hero kicker ("Brazil (UTC-3) · Open to remote
+roles") and the new engagements block, and drops the `GMT-3` dialect kept earlier.
+
+### Closing line
+
+before: `'Open to remote and international roles, and to a short call about either.'`
+after: `'Open to remote roles, contract and freelance engagements, and to a short call
+about any of them.'`
+
+Changed it. The old line's "either" names exactly two options (remote, international) and
+said nothing about engagement type, which now reads as narrower than the facts list sitting
+directly above it in the same section (which states full-time, contract and freelance
+openness) and the updated About line. The new line keeps the peak-end "no manufactured
+urgency" register but matches the engagement types the page now states elsewhere.
+
+### `editorial_palette` false-positive hit on the new block
+
+The first draft styled the new `<li>` with `text-ink` (to match About's `dd`, a
+label-value pair). That added a 36th slop-scan hit (`text-ink` matches the scanner's
+`editorial_palette` word list), one over the ≤35 budget. Checked how every other plain
+body line on the page is colored (About's paragraphs, Experience's highlights, Hero's value
+line, ProjectRecord's move bodies) — all use `text-slate`, not `text-ink`; `text-ink` on
+About's `dd` is specific to the label-value fact pattern, not plain prose. Changed the new
+`<li>` to `text-slate` instead, which is the more consistent choice for a plain line and
+keeps the scan at budget.
+
+### Verification results
+
+- `npm run check` (includes `check:copy`): 0 errors, 0 warnings, 39 hints (same pre-existing
+  Zod-deprecation hints, unrelated to this pass).
+- `npm run build`: completes, 4 pages built, no errors.
+- Slop scan (`python3 .claude/skills/ai-slop-detector/scripts/scan.py src`): **35** total
+  (editorial_palette 29, centered_screen 1, mono_ui_font 2, tilted_card 1, oversized_display
+  2) — unchanged from round 3, at the ≤35 budget.
+- `verify_r2.py` (Playwright, 320–1440px in 20px steps × `/`, `/blog/`, the blog post,
+  `/404.html`, 228 checks total): zero horizontal overflow; `details` total 5, `open` 0;
+  0 backdrop-filter elements.

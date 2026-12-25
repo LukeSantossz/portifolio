@@ -34,6 +34,15 @@ const captchaEnabled = site.hcaptchaSitekey.trim().length > 0;
 >
   <div class="mt-16 grid gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-16">
     <div data-reveal class="space-y-8">
+      <div>
+        <p class="font-sans text-caption font-normal text-slate">{sections.contact.howIWorkLabel}</p>
+        <ul class="mt-3 divide-y divide-hairline border-y border-hairline">
+          {sections.contact.howIWork.map((line) => (
+            <li class="py-4 text-base leading-[1.6] text-slate">{line}</li>
+          ))}
+        </ul>
+      </div>
+
       {
         formEnabled && (
           <div>
