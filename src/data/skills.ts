@@ -3,7 +3,7 @@
  *
  * Grouped rather than flat on the argument in the positioning method: a
  * labeled set shows curation, a flat list of everything shows its absence.
- * The blocks and their contents mirror the SKILLS section of the audited CV,
+ * The blocks and their contents mirror the Skills section of the audited CV,
  * so a recruiter reading both finds the same claim twice rather than two
  * different ones. Twenty-five entries, which is the ceiling.
  *
@@ -18,41 +18,35 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     label: 'Languages',
-    items: ['Python', 'SQL', 'TypeScript', 'Rust'],
+    items: ['Python', 'SQL', 'TypeScript', 'Go', 'C#'],
   },
   {
-    label: 'LLM, RAG & agents',
+    label: 'Frameworks',
+    items: ['FastAPI', 'LangGraph', '.NET', 'Flutter', 'Model Context Protocol (MCP)'],
+  },
+  {
+    label: 'Cloud & Data',
+    items: ['GCP (BigQuery)', 'PostgreSQL/pgvector', 'Qdrant', 'Docker'],
+  },
+  {
+    label: 'Tools',
     items: [
-      'RAG',
-      'LangGraph',
-      'Agent orchestration',
-      'LLM-as-judge evaluation',
-      'Semantic entropy',
-      'Anthropic API',
-      'OpenAI API',
-    ],
-  },
-  {
-    label: 'ML',
-    items: [
-      'PyTorch',
-      'HuggingFace Transformers',
-      'scikit-learn',
-      'Fine-tuning',
-    ],
-  },
-  {
-    label: 'Backend & data',
-    items: ['FastAPI', 'PostgreSQL', 'pgvector', 'Qdrant'],
-  },
-  {
-    label: 'Cloud & practices',
-    items: [
-      'Docker',
-      'Google Cloud (Cloud Run, BigQuery, Dataflow)',
-      'GitHub Actions',
+      'Git',
+      'GitHub Actions (CI)',
       'pytest',
-      'Test-driven development',
+      'pandas',
+      'Semgrep',
+      'Trivy',
+      'Ollama',
+      'Anthropic API (Claude)',
+    ],
+  },
+  {
+    label: 'Soft Skills',
+    items: [
+      'Remote collaboration across time zones',
+      'Asynchronous written communication',
+      'English communication in international teams',
     ],
   },
 ];

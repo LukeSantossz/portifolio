@@ -4,6 +4,7 @@
 # CI, pre-push and commit-msg hooks fail closed; 21 packages with tests; five platforms under one SHA256SUMS.
 title: "my-framework: Development Standards a Binary Enforces"
 tagline: "A single Go binary that checks AI coding agents against written development standards, with seven deterministic gates that call no model."
+outcome: "v0.8.0 ships as stamped binaries for five platforms, and mf check runs all seven gates against the repository itself on a fresh clone."
 domain: "AI Guardrails & Evaluation"
 kind: "personal"
 metric: "7 gates"

@@ -5,7 +5,6 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
 import { site } from '../data/site.ts';
 import Analytics from '@vercel/analytics/astro';
-import AmbientField from '../components/layout/AmbientField.astro';
 
 interface Props {
   title?: string;
@@ -56,9 +55,8 @@ const personSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Browser UI tint follows the visitor's theme (see the light-mode block in global.css). -->
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e0e" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ece9e2" />
+    <!-- Browser UI tint: the canvas, the site's one background. -->
+    <meta name="theme-color" content="#f2f3f5" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph -->
@@ -81,23 +79,11 @@ const personSchema = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema).replace(/</g, '\\u003c')} is:inline />
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-        if (!('IntersectionObserver' in window)) return;
-        root.classList.add('reveal-ready');
-        window.setTimeout(function () {
-          if (root.dataset.revealActive !== '1') root.classList.remove('reveal-ready');
-        }, 2000);
-      })();
-    </script>
   </head>
-  <body class="min-h-screen">
-    <AmbientField />
+  <body class="min-h-screen bg-canvas text-slate">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-concrete-50 focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-concrete-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-canvas"
     >
       Skip to content
     </a>
@@ -106,83 +92,5 @@ const personSchema = {
     <!-- Vercel Web Analytics: privacy-friendly traffic monitoring on Vercel. -->
     <Analytics />
 
-    <script>
-      // One reveal implementation for the whole site (see src/scripts/reveal.ts).
-      import { initReveal } from '../scripts/reveal.ts';
-
-      initReveal();
-    </script>
-
-    <script>
-      // Count-up for the hero proof stats. Their values are not clean numbers
-      // ("370 tests", "+51.9%", "3rd of 1,300+"), so we animate only the first
-      // embedded number, preserving the surrounding text, and skip values with
-      // no number and values whose number is an ordinal rank. Disabled under
-      // reduced-motion / no IntersectionObserver, where the SSR'd final value
-      // already shows.
-      const countEls = document.querySelectorAll('[data-countup]');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (countEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-        const animateCount = (el: Element) => {
-          const full = (el.textContent ?? '').trim();
-          const match = full.match(/\d[\d.,]*\d|\d/);
-          if (!match) return;
-
-          const raw = match[0];
-          const index = match.index ?? 0;
-          const before = full.slice(0, index);
-          const after = full.slice(index + raw.length);
-
-          // An ordinal rank ("3rd of 1,300+") is a position, not a quantity.
-          // Counting up to it means nothing, and every frame before the last
-          // one reads as broken text ("0rd of 1,300+"), so leave it alone.
-          if (/^(st|nd|rd|th)\b/.test(after)) return;
-
-          const hasComma = raw.includes(',');
-          const target = parseFloat(raw.replace(/,/g, ''));
-          if (!isFinite(target)) return;
-
-          const dot = raw.indexOf('.');
-          const decimals = dot === -1 ? 0 : raw.length - dot - 1;
-
-          const format = (value: number) => {
-            const fixed = value.toFixed(decimals);
-            if (!hasComma) return fixed;
-            const [int, frac] = fixed.split('.');
-            const grouped = Number(int).toLocaleString('en-US');
-            return frac ? `${grouped}.${frac}` : grouped;
-          };
-
-          const duration = 1200;
-          let startTs = 0;
-          const step = (ts: number) => {
-            if (!startTs) startTs = ts;
-            const progress = Math.min(1, (ts - startTs) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = before + format(target * eased) + after;
-            if (progress < 1) {
-              requestAnimationFrame(step);
-            } else {
-              el.textContent = full; // restore the exact original string
-            }
-          };
-          requestAnimationFrame(step);
-        };
-
-        const countObserver = new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                animateCount(entry.target);
-                obs.unobserve(entry.target);
-              }
-            }
-          },
-          { threshold: 0.6 },
-        );
-        countEls.forEach((el) => countObserver.observe(el));
-      }
-    </script>
   </body>
 </html>

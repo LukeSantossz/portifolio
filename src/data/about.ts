@@ -22,11 +22,11 @@ export const about = {
   facts: [
     {
       label: 'Based in',
-      value: 'Brazil (GMT-3) · remote-ready, any time zone · open to remote roles',
+      value: 'Brazil (UTC-3) · flexible hours · open to remote roles, contract and freelance',
     },
     {
       label: 'Education',
-      value: 'Technology degree (CST) in Big Data for Agribusiness, Fatec Shunji Nishimura (expected Nov 2026)',
+      value: 'Technologist Degree in Big Data for Agribusiness, Fatec Shunji Nishimura (Jan 2024 – Dec 2026)',
     },
     {
       label: 'Focus',

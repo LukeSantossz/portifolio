@@ -40,6 +40,15 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           if (other !== record) other.open = false;
         }
       });
+
+      // The repo/demo links sit inside <summary>. A click event on one of
+      // them, mouse or keyboard Enter alike, would otherwise bubble to the
+      // native disclosure toggle and open or close the record the reader
+      // didn't ask to touch.
+      const summary = record.querySelector('summary');
+      for (const link of summary?.querySelectorAll('a') ?? []) {
+        link.addEventListener('click', (event) => event.stopPropagation());
+      }
     }
   }
 </script>

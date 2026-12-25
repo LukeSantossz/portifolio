@@ -12,6 +12,9 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
+    // One-line outcome shown in the collapsed index row, condensed from
+    // `result` below. The user/business outcome, not a test count.
+    outcome: z.string().optional(),
     domain: z.string().optional(),
     // Whether this shipped at work, on my own time, or as research. A solo
     // project and a production system are different signals, and a reader
