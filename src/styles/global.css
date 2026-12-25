@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
-/* Metric-adjusted fallback for Archivo Variable: while the webfont is
-   loading (font-display: swap), browsers substitute Noto Sans on Linux,
-   which is wider and has different vertical metrics than Archivo. That
-   mismatch rewraps headings/paragraphs when Archivo swaps in, causing a
-   CLS spike. Sizing this fallback to Archivo's metrics keeps the layout
-   stable across the swap; local() must say "Noto Sans Regular", not
-   "Noto Sans", or Chrome fails to resolve it and the override is a no-op. */
+/* Metric-adjusted fallback for Archivo Variable. font-display is patched to
+   "block" (see astro.config.mjs) so the webfont paints invisibly instead of
+   showing a fallback first, but if the 3s block window is exceeded, browsers
+   still substitute Noto Sans on Linux, which is wider and has different
+   vertical metrics than Archivo. That mismatch rewraps headings/paragraphs
+   when Archivo swaps in, causing a CLS spike. Sizing this fallback to
+   Archivo's metrics keeps the layout stable across that swap; local() must
+   say "Noto Sans Regular", not "Noto Sans", or Chrome fails to resolve it
+   and the override is a no-op. */
 @font-face {
   font-family: "Archivo Fallback";
   src: local("Noto Sans Regular");
