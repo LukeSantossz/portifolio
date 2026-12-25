@@ -9,7 +9,20 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://lukesz-portifolio.vercel.app/',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    build: {
+      // Inline the latin woff2 font files (Archivo, IBM Plex Mono) as data:
+      // URIs so they're available on first paint, with no fallback-to-webfont
+      // swap — that swap caused the layout shift that failed the Lighthouse
+      // CLS budget. latin-ext/vietnamese subsets and .woff files are left out
+      // (return undefined) so they keep Vite's default size-based inlining.
+      assetsInlineLimit: (filePath, _content) =>
+        filePath.endsWith('.woff2') && filePath.includes('latin') && !filePath.includes('latin-ext')
+          ? true
+          : undefined,
+    },
+  },
   // The whole site shares one Tailwind-generated stylesheet (a few pages, one
   // bundle) — inlining it removes a render-blocking network round trip
   // instead of trading it for a cacheable external file nothing else reuses.
