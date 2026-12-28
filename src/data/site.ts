@@ -65,7 +65,7 @@ export const site = {
 
   // --- Assets ---------------------------------------------------------------
   resumePath: '/my_resume.pdf', // resume served from public/my_resume.pdf
-  ogImage: '/og-image.png', // social share image at public/og-image.png
+  ogImage: '/og-image-v7.png', // social share image at public/og-image-v7.png (v7: light redesign; old filename kept for any stale links)
 
   /** Browser tab label. Short; the descriptive title goes to og:title. */
   tabTitle: 'LukeSz Portfolio',

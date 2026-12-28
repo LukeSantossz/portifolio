@@ -54,10 +54,28 @@ html {
   scroll-behavior: smooth;
   /* Offset for the fixed navbar when jumping to an anchor. */
   scroll-padding-top: 5rem;
+  /* Without this, mobile overscroll/rubber-banding and pinch-zoom letterboxing
+     expose the browser's default white beyond the body, reading as a flash
+     of pure white against the cool-grey canvas. */
+  background-color: var(--color-canvas);
 }
 
 body {
   background-color: var(--color-canvas);
+  /* DESIGN.md calls the canvas "the cool grey of technical drafting stock
+     (vellum/grid paper)" — at #F2F3F5 alone that reads as plain white on
+     most displays. A dot grid at the 24px gutter step (gap-6, on the 8px
+     scale) makes the "grid paper" literal instead of implicit. Dots rather
+     than ruled lines on purpose: a full grid of lines would echo the hero's
+     one-off dimension-ruler device everywhere, and DESIGN.md is explicit
+     that device must stay a signature moment, not a repeated motif. Opaque
+     surfaces (.bg-surface, form inputs) paint over it same as ink on paper.
+     A tiled inline SVG dot, not `radial-gradient` — DESIGN.md bans gradients
+     outright, and a data URI can't reference `--color-hairline`, so its
+     fill is that token's value (#D6D9DE) spelled out by hand; keep the two
+     in sync if the token ever changes. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23D6D9DE'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
   color: var(--color-slate);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -205,6 +223,55 @@ body {
 
 .index-row[open] > div > div:nth-child(2) {
   animation-delay: 0.06s;
+}
+
+/* ----------------------------------------------------------------------------
+   Experience — company logo chips. One asset renders as two stacked masks so
+   every logo (regardless of its own source colors, or a near-white mark like
+   PM Accelerator's) reads as a legible graphite silhouette at rest and swaps
+   to its brand color on hover, matching the row's own hover affordance. The
+   brand hex values are the named exception in DESIGN.md's token rule — they
+   identify a specific company mark, not a UI color.
+---------------------------------------------------------------------------- */
+.logo-chip {
+  position: relative;
+  display: block;
+}
+
+.logo-chip::before,
+.logo-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask-image: var(--logo-mask);
+  -webkit-mask-image: var(--logo-mask);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: left center;
+  -webkit-mask-position: left center;
+  transition: opacity 0.2s ease;
+}
+
+.logo-chip::before {
+  background-color: var(--color-ink);
+  opacity: 0.82;
+}
+
+.logo-chip::after {
+  background-color: var(--logo-color);
+  opacity: 0;
+}
+
+#experience li:hover .logo-chip::before,
+#experience li:focus-within .logo-chip::before {
+  opacity: 0;
+}
+
+#experience li:hover .logo-chip::after,
+#experience li:focus-within .logo-chip::after {
+  opacity: 1;
 }
 
 /* ----------------------------------------------------------------------------

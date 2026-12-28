@@ -16,6 +16,10 @@ export interface TimelineItem {
   role: string;
   org: string;
   logo?: string;
+  /** Brand color shown on hover; the logo itself renders as an ink mask at
+      rest (see Experience.astro) so it stays legible on the light canvas
+      regardless of the source asset's native colors. */
+  logoColor?: string;
   period: string;
   /** City and country of the role. The method puts location on line 1,
       next to the period, because an international reader calibrates on it. */
@@ -30,6 +34,7 @@ export const timeline: TimelineItem[] = [
     role: 'Data & AI Assistant',
     org: 'Unipac (Grupo Jacto)',
     logo: '/logos/unipac.svg',
+    logoColor: '#00923F',
     period: 'Sep 2026 – Present',
     location: 'Pompeia-SP, Brazil (Hybrid)',
     description:
@@ -49,6 +54,7 @@ export const timeline: TimelineItem[] = [
     role: 'AI Engineer',
     org: 'PM Accelerator',
     logo: '/logos/pm-accelerator-mask.png',
+    logoColor: '#fd6802',
     period: 'Jun 2026 – Aug 2026',
     location: 'Remote (Miami, FL, USA)',
     description:
@@ -65,6 +71,7 @@ export const timeline: TimelineItem[] = [
     role: 'After-Sales – Data & Automation',
     org: 'Jacto',
     logo: '/logos/jacto.svg',
+    logoColor: '#f25c1a',
     period: 'Nov 2024 – Jun 2026',
     location: 'Pompeia, Brazil',
     description:
@@ -81,6 +88,8 @@ export const timeline: TimelineItem[] = [
     kind: 'work',
     role: 'Software Engineer – Synapse Program',
     org: 'CIAg (Grupo Jacto)',
+    logo: '/logos/ciag.svg',
+    logoColor: '#062d63',
     period: 'Feb 2024 – Oct 2024',
     location: 'Pompeia, Brazil',
     description:
@@ -94,6 +103,8 @@ export const timeline: TimelineItem[] = [
     kind: 'education',
     role: 'Technology degree (CST) in Big Data for Agribusiness',
     org: 'Fatec Shunji Nishimura, Pompeia, São Paulo',
+    logo: '/logos/fatec.svg',
+    logoColor: 'rgb(58,84,97)',
     period: 'Jan 2024 – Dec 2026',
     location: 'Pompeia, Brazil',
     description:
