@@ -105,7 +105,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     kind: 'education',
-    role: 'Technology degree (CST) in Big Data for Agribusiness',
+    role: 'Technologist Degree in Big Data for Agribusiness',
     org: 'Fatec Shunji Nishimura, Pompeia, São Paulo',
     logo: '/logos/fatec.svg',
     logoColor: 'rgb(58,84,97)',

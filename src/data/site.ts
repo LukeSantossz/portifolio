@@ -45,10 +45,10 @@ export const site = {
         '~66x cheaper: cut project idea-validation cost from ~R$200K (~US$35K) over ~6 months to ~R$3K (~US$530) in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
     },
     {
-      eyebrow: 'Wrong-Part Returns',
-      value: '20% → 0%',
+      eyebrow: 'Security Gate',
+      value: '21/21',
       label:
-        'Co-led the fix that cut wrong-part returns from ~20% to 0% across 150+ dealers (beating a 6% Six Sigma target), avoiding ~R$100 to 135K (~US$18K to 24K) in freight in 1H/2026.',
+        'Blocked all 21 severe findings in a 22-project pilot with a deterministic security gate (Semgrep, Trivy) instead of the model\'s self-reported verdict.',
     },
     {
       eyebrow: 'RAG Domain Gate',
@@ -68,7 +68,7 @@ export const site = {
   ogImage: '/og-image-v7.png', // social share image at public/og-image-v7.png (v7: light redesign; old filename kept for any stale links)
 
   /** Browser tab label. Short; the descriptive title goes to og:title. */
-  tabTitle: 'LukeSz Portfolio',
+  tabTitle: 'Lucas Gonçalves · AI Engineer',
 
   // --- Integrations ---------------------------------------------------------
   /**
