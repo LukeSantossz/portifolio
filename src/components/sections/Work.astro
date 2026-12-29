@@ -14,7 +14,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   title={sections.work.title}
   intro={sections.work.intro}
 >
-  <ol class="column-rule mt-14 lg:pl-8" data-index>
+  <ol class="column-rule mt-12" data-index>
     {projects.map((project, position) => (
       <ProjectRecord data={project.data} position={position + 1} />
     ))}

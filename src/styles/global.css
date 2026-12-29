@@ -264,13 +264,13 @@ body {
   opacity: 0;
 }
 
-#experience li:hover .logo-chip::before,
-#experience li:focus-within .logo-chip::before {
+#experience li:hover .logo-chip:not(.logo-chip--mono)::before,
+#experience li:focus-within .logo-chip:not(.logo-chip--mono)::before {
   opacity: 0;
 }
 
-#experience li:hover .logo-chip::after,
-#experience li:focus-within .logo-chip::after {
+#experience li:hover .logo-chip:not(.logo-chip--mono)::after,
+#experience li:focus-within .logo-chip:not(.logo-chip--mono)::after {
   opacity: 1;
 }
 

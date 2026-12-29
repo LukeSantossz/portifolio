@@ -20,6 +20,9 @@ export interface TimelineItem {
       rest (see Experience.astro) so it stays legible on the light canvas
       regardless of the source asset's native colors. */
   logoColor?: string;
+  /** Skips the hover brand-color swap, keeping the ink silhouette: set when
+      the brand color fails contrast on the hover surface (see global.css). */
+  logoHoverInk?: boolean;
   period: string;
   /** City and country of the role. The method puts location on line 1,
       next to the period, because an international reader calibrates on it. */
@@ -55,6 +58,7 @@ export const timeline: TimelineItem[] = [
     org: 'PM Accelerator',
     logo: '/logos/pm-accelerator-mask.png',
     logoColor: '#fd6802',
+    logoHoverInk: true,
     period: 'Jun 2026 – Aug 2026',
     location: 'Remote (Miami, FL, USA)',
     description:
