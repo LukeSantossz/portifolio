@@ -44,6 +44,9 @@ const projects = defineCollection({
     // Accept a valid URL or an empty string (so unused links can stay in place).
     repoUrl: z.union([z.string().url(), z.literal('')]).optional(),
     demoUrl: z.union([z.string().url(), z.literal('')]).optional(),
+    // External listing where this project is published as a reusable skill/integration
+    // (e.g. an agent marketplace). Rendered as an extra record link when present.
+    skillUrl: z.union([z.string().url(), z.literal('')]).optional(),
     period: z.string().optional(),
     // Higher featured + lower order shows first.
     featured: z.boolean().default(false),

@@ -17,6 +17,7 @@ retrospective: "The confidence check generates several answers per question, so 
 stack: ["Python 3.12", "FastAPI", "Qdrant", "Ollama", "LangGraph", "Docker", "GitHub Actions", "pytest / mypy --strict"]
 repoUrl: "https://github.com/LukeSantossz/sb100_agents"
 demoUrl: ""
+skillUrl: "https://www.agensi.io/skills/smartb100-local-agronomy"
 period: "2025 – 2026"
 featured: true
 order: 1

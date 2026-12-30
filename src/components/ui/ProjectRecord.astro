@@ -21,10 +21,11 @@ const moves = [
           <span class="flex flex-wrap items-center gap-3"><span class="text-base font-bold tracking-tight text-ink">{data.title}</span><span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{kind}</span></span>
           <span class="mt-2 block max-w-[65ch] text-base leading-[1.6] text-slate">{data.outcome ?? data.tagline}</span>
           {
-            (data.repoUrl || data.demoUrl) && (
+            (data.repoUrl || data.demoUrl || data.skillUrl) && (
               <span class="record-links mt-3 flex flex-wrap gap-x-5 gap-y-2">
                 {data.repoUrl && <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="github" size={14} />Repo</a>}
                 {data.demoUrl && <a href={data.demoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="external" size={14} />Demo</a>}
+                {data.skillUrl && <a href={data.skillUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="external" size={14} />Available as an agent skill (Agensi)</a>}
               </span>
             )
           }
