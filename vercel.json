@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/my_resume.pdf", "destination": "/Lucas_Goncalves_CV.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

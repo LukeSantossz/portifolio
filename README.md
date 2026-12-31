@@ -181,6 +181,11 @@ portifolio/
   GitHub reports a higher count than `npm audit` because it counts one alert per advisory
   per manifest, including the lockfile.
 
+- **`security.txt` renewal**: `public/.well-known/security.txt` declares an `Expires` date
+  (RFC 9116 recommends no more than one year out). Renewed on 31 December 2026 to
+  30 December 2027; renew again before that date, keeping the new expiry within a year of
+  the renewal.
+
   The upgrade to `astro@7.3.2` and `sharp@0.35.4` was attempted on 15 September 2026 and
   reverted. It clears all three remaining advisories (`npm audit` then reports 0) and
   `astro check` still passes with 0 errors, but `astro build` fails:
@@ -200,6 +205,34 @@ portifolio/
 - **Disclosure**: see [`/.well-known/security.txt`](public/.well-known/security.txt).
 
 See [ADR-0010](docs/adr/0010-security-hardening.md) for the rationale.
+
+## SEO
+
+- **Sitemap**: generated at `/sitemap-index.xml` by `@astrojs/sitemap`, with a `lastmod` per
+  URL computed from that page's content's Git history (falling back to the file's
+  modification time, then the build time, if Git history is unavailable, e.g. a shallow
+  clone with no matching commit). Listed in `robots.txt`.
+- **RSS**: `/rss.xml` lists every published (non-draft) blog post, with an autodiscovery
+  `<link rel="alternate" type="application/rss+xml">` in every page's `<head>`.
+- **`/llms.txt`**: a short, build-generated summary for AI crawlers and assistants (name,
+  headline, links, projects, CV, published posts).
+- **Search engine verification**: no Google Search Console or Bing Webmaster Tools
+  verification is registered yet. To add it later, use any of:
+  - set the `PUBLIC_GOOGLE_SITE_VERIFICATION` and/or `PUBLIC_BING_SITE_VERIFICATION`
+    environment variables to the real tokens (see `.env.example`), or
+  - paste the token directly into `GOOGLE_SITE_VERIFICATION_FALLBACK` /
+    `BING_SITE_VERIFICATION_FALLBACK` at the top of `src/data/site.ts`, if you'd rather not
+    manage an env var for a value that almost never changes (the env var wins when both are
+    set), or
+  - upload the verification HTML file Google or Bing provides directly into `public/` (e.g.
+    `public/google1234567890abcdef.html`), which Vercel serves at the site root unchanged.
+
+  With either of the first two, `Layout.astro` renders the matching `google-site-verification`
+  / `msvalidate.01` meta tag only when a value is present, so an unconfigured deploy renders
+  neither tag.
+
+  Once verified, submit `https://lukesz-portifolio.vercel.app/sitemap-index.xml` in both
+  Google Search Console and Bing Webmaster Tools.
 
 ## Contact
 

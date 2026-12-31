@@ -26,7 +26,7 @@ const MARGIN = 96; // section-padding step, see DESIGN.md spacing scale
 const NAME = 'Lucas Gonçalves';
 const HEADLINE_LINE_1 = 'AI Engineer |';
 const HEADLINE_LINE_2 = 'LLM Agents · RAG · AI Guardrails & Evaluation';
-const AVAILABILITY = 'Brazil (UTC-3) · Open to remote roles';
+const AVAILABILITY = 'Marília-SP, Brazil (UTC-3) · Open to remote roles';
 const URL_LABEL = 'lukesz-portifolio.vercel.app';
 
 // Design tokens — see src/styles/global.css @theme. Not reading the CSS file

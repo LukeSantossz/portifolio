@@ -15,14 +15,14 @@ export const readingTime = (body = ''): number =>
   Math.max(1, Math.round(body.trim().split(/\s+/).filter(Boolean).length / 200));
 
 /**
- * Shared, locale-stable date label for post metadata (e.g. "Jun 24, 2026").
- * Formatted in UTC: `pubDate` is coerced from a `YYYY-MM-DD` string (parsed as
- * UTC midnight), so pinning the zone keeps the day stable across build machines.
+ * Shared, locale-stable date label for post metadata, in the same MM/YYYY
+ * format as the CV and the rest of the site (e.g. "06/2026"). Formatted in
+ * UTC: `pubDate` is coerced from a `YYYY-MM-DD` string (parsed as UTC
+ * midnight), so pinning the zone keeps the month stable across build
+ * machines. The full day is still available to machines via the `datetime`
+ * attribute on the rendered `<time>` element.
  */
-export const formatDate = (date: Date): string =>
-  date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
+export const formatDate = (date: Date): string => {
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  return `${month}/${date.getUTCFullYear()}`;
+};

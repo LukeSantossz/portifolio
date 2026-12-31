@@ -102,5 +102,5 @@ Read this together with `DESIGN.md` before any visual change.
 
 - CV v7 content stays as is. Headline: "AI Engineer | LLM Agents · RAG · AI Guardrails & Evaluation".
 - Never: Collegiary, AI Studio, AutoMQ, PeanutCast, ai-college-compass, Cloud Run, AWS, Terraform, XGBoost, LightGBM; years/level of experience; "Internship"; "part-time".
-- Projects start collapsed. No test-count headline metrics. weather-forecast project and CIAg stay. Do not touch public/my_resume.pdf.
+- Projects start collapsed. No test-count headline metrics. weather-forecast project and CIAg stay. The résumé PDF is served at `public/Lucas_Goncalves_CV.pdf` (renamed from `my_resume.pdf` on 31/12/2026; `vercel.json` permanently redirects the old path); do not change its bytes without explicit approval.
 - Gates: npm run check, npm run build, Lighthouse ≥ 95.

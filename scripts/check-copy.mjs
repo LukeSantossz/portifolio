@@ -89,11 +89,11 @@ const RULES = [
   {
     id: 'resume-accent',
     test(line) {
-      // Only the accented forms. `resume`, `resumePath` and `my_resume.pdf` are fine.
+      // Only the accented forms. `resume` and `resumePath` are fine.
       // Scan every occurrence: one line can hold `site.resumePath` and the label.
       for (const hit of line.matchAll(/r[ée]sum[ée]/gi)) {
         if (/é/i.test(hit[0])) {
-          return `"${hit[0]}" is the only accented loanword in the interface and the file it serves is my_resume.pdf, use "Resume"`;
+          return `"${hit[0]}" is the only accented loanword in the interface and the file it serves is Lucas_Goncalves_CV.pdf, use "Resume"`;
         }
       }
       return null;
@@ -106,11 +106,11 @@ const RULES = [
       // may use whatever reads best, so skip the line when it is one.
       if (/^\s*(\/\/|\*|\/\*|<!--|-->)/.test(line)) return null;
       for (const title of DASH_ALLOWED_TITLES) line = line.replaceAll(title, '');
-      // An en dash is allowed only inside a date range: a month/year, a bare
-      // year, or "Present" on each side (e.g. "Nov 2024 \u2013 Jun 2026",
-      // "Sep 2026 \u2013 Present", "2025 \u2013 2026"). Strip those before testing so
+      // An en dash is allowed only inside a date range: MM/YYYY, a month/year,
+      // a bare year, or "Present" on each side (e.g. "09/2026 \u2013 Present",
+      // "11/2024 \u2013 06/2026", "2025 \u2013 2026"). Strip those before testing so
       // the em dash and every other en dash still fail the gate.
-      const DATE_TOKEN = '(?:[A-Z][a-z]{2}\\s+\\d{4}|\\d{4}|Present)';
+      const DATE_TOKEN = '(?:\\d{2}/\\d{4}|[A-Z][a-z]{2}\\s+\\d{4}|\\d{4}|Present)';
       const dateRange = new RegExp(`${DATE_TOKEN}\\s*\u2013\\s*${DATE_TOKEN}`, 'g');
       line = line.replace(dateRange, '');
       const hit = line.match(/[\u2013\u2014]|&mdash;|&ndash;/);

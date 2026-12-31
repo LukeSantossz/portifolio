@@ -1,4 +1,16 @@
 /**
+ * Google Search Console / Bing Webmaster Tools ownership verification
+ * fallbacks. Unset by default: no token has been registered yet. If you'd
+ * rather not manage an env var for a value that almost never changes, paste
+ * a real token directly into one of these two literals instead of (or as a
+ * fallback for) PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION
+ * — see README for both methods. Do not invent a token: leave the literal
+ * empty until you actually have one from Search Console / Bing Webmaster Tools.
+ */
+const GOOGLE_SITE_VERIFICATION_FALLBACK = '';
+const BING_SITE_VERIFICATION_FALLBACK = '';
+
+/**
  * Central site configuration: identity, contact, SEO.
  * Edit here to change identity, contact and SEO across the whole site.
  */
@@ -31,7 +43,7 @@ export const site = {
    * The recruiter smell test, in one line: where, which timezone, and how
    * reachable, so nobody has to email to find out.
    */
-  availability: 'Brazil (UTC-3) · Open to remote roles',
+  availability: 'Marília-SP, Brazil (UTC-3) · Open to remote roles',
 
   /**
    * Hero proof strip. Three numbers, each defended by a record in the index or
@@ -40,9 +52,9 @@ export const site = {
   heroStats: [
     {
       eyebrow: 'Validation Cost',
-      value: '~66x',
+      value: '~R$200K → ~R$3K',
       label:
-        '~66x cheaper: cut project idea-validation cost from ~R$200K (~US$35K) over ~6 months to ~R$3K (~US$530) in under 2 weeks by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
+        'Cut project idea-validation cost from ~R$200K (~US$35K) over ~6 months to ~R$3K (~US$530) in under 2 weeks, by instrumenting per-run cost across 13 end-to-end multi-agent runs.',
     },
     {
       eyebrow: 'Security Gate',
@@ -64,11 +76,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/lucas-goncalvessz/',
 
   // --- Assets ---------------------------------------------------------------
-  resumePath: '/my_resume.pdf', // resume served from public/my_resume.pdf
+  resumePath: '/Lucas_Goncalves_CV.pdf', // resume served from public/Lucas_Goncalves_CV.pdf; vercel.json redirects the old /my_resume.pdf path here
   ogImage: '/og-image-v7.png', // social share image at public/og-image-v7.png (v7: light redesign; old filename kept for any stale links)
 
-  /** Browser tab label. Short; the descriptive title goes to og:title. */
-  tabTitle: 'Lucas Gonçalves · AI Engineer',
+  /** Browser tab label. Short; the descriptive title goes to og:title. Layout.astro renders this as <title>. */
+  tabTitle: 'Lucas Gonçalves · AI Engineer | LLM Agents, RAG, AI Guardrails & Evaluation',
 
   // --- Integrations ---------------------------------------------------------
   /**
@@ -88,7 +100,20 @@ export const site = {
   hcaptchaSitekey: import.meta.env.PUBLIC_HCAPTCHA_SITEKEY ?? '',
 
   // --- SEO ------------------------------------------------------------------
-  seoTitle: 'Lucas Gonçalves · AI Engineer',
+  seoTitle: 'Lucas Gonçalves · AI Engineer | LLM Agents, RAG, AI Guardrails & Evaluation',
   seoDescription:
-    'AI Engineer | LLM Agents · RAG · AI Guardrails & Evaluation. Building LLM agents, RAG systems and AI guardrails & evaluation.',
+    'Lucas Gonçalves, AI Engineer based in Marília-SP, Brazil, open to remote roles. LLM agents, RAG and AI guardrails with measured evaluation. Case studies, code and CV.',
+
+  /**
+   * Google Search Console / Bing Webmaster Tools ownership verification.
+   * Prefers the PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION
+   * env vars; falls back to the literals above when an env var is unset, so a
+   * token can be set either way. Layout.astro renders the matching meta tag
+   * only when a value is present from either path, so an unconfigured deploy
+   * renders neither tag.
+   */
+  googleSiteVerification:
+    import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? GOOGLE_SITE_VERIFICATION_FALLBACK,
+  bingSiteVerification:
+    import.meta.env.PUBLIC_BING_SITE_VERIFICATION ?? BING_SITE_VERIFICATION_FALLBACK,
 } as const;

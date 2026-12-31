@@ -25,7 +25,7 @@ export const sections = {
     label: 'Contact',
     title: 'Contact',
     intro:
-      'I read everything that arrives here. If you are hiring for an AI or ML engineering role, tell me what the team is working on and what would make the first ninety days a success.',
+      'I read everything that arrives here. I usually reply within 2 business days. If you are hiring for an AI or ML engineering role, tell me what the team is working on and what would make the first ninety days a success.',
     /** Framing for the secondary path, so the form stays the single primary. */
     emailFallback: 'Prefer email?',
     formNote: 'Your message goes straight to my inbox. No newsletter, no tracking.',
@@ -39,7 +39,7 @@ export const sections = {
      * (caption heading, hairline-divided lines), not a card.
      */
     howIWork: [
-      'Based in Brazil (UTC-3), flexible on hours and open to overlapping with US and European time zones.',
+      'Based in Marília-SP, Brazil (UTC-3), flexible on hours and open to overlapping with US and European time zones.',
       'Async-first written communication in English.',
       'Open to full-time remote roles, contract and freelance engagements.',
       'Work: LLM agents, RAG, and security and evaluation gates.',

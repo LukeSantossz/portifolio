@@ -38,18 +38,18 @@ export const timeline: TimelineItem[] = [
     org: 'Unipac (Grupo Jacto)',
     logo: '/logos/unipac.svg',
     logoColor: '#00923F',
-    period: 'Sep 2026 – Present',
+    period: '09/2026 – Present',
     location: 'Pompeia-SP, Brazil (Hybrid)',
     description:
       'Packaging and polymers manufacturer of Grupo Jacto. Built and hardened an internal multi-agent AI platform that generates software, currently in pre-production validation.',
     highlights: [
-      'Engineered a deterministic security gate (Semgrep, Trivy) to replace the model\'s self-reported verdict on generated apps, blocking all 21/21 severe findings in a 22-project pilot.',
-      'Re-architected orchestration from an LLM-driven loop, where the model chose which agent ran next, into a deterministic 4-wave scheduler (LangGraph, FastAPI), with 12 of 14 end-to-end runs approved at a median cost of US$2.63 per run.',
+      'Engineered a deterministic security gate (Semgrep, Trivy) to replace the model\'s self-reported verdict on generated apps, blocking 21/21 severe findings in a 22-project pilot.',
+      'Re-architected orchestration from an LLM choosing the next agent into a deterministic 4-wave scheduler (LangGraph, FastAPI); 12 of 14 end-to-end runs were approved at a median cost of US$2.63 per run.',
       'Automated repair by routing each security finding back to the agent that wrote the code, resolving 14 of 21 gate failures without human input.',
-      'Mitigated runaway agent behavior after a single response fired 2,179 identical tool calls, adding a 9-layer guardrail stack with call caps, a loop breaker and a circuit breaker.',
-      'Isolated agent commands in Kata microVM / gVisor sandboxes, running each command in 65 ms versus 435 ms for a fresh container.',
-      'Designed the event-driven runtime of a Windows desktop agent (C#, .NET, MCP) that stays on standby until scheduled jobs or conversation triggers wake it, with an approval ladder users can relax for more autonomy; piloted to automate manual work for up to 10 people.',
-      'Contributed to data quality and standardization on a ~3.8 TB / ~25B-row BigQuery medallion lakehouse (288 bronze tables, 31 gold tables with ~30M rows), documenting metadata for 15+ previously undocumented tables so downstream AI agents get richer context.',
+      'Mitigated runaway agent behavior after one response fired 2,179 identical tool calls, adding a 9-layer guardrail stack (call caps, loop breaker, circuit breaker).',
+      'Isolated agent commands in Kata microVM / gVisor sandboxes, cutting per-command time from 435 ms to 65 ms versus a fresh container.',
+      'Designed an event-driven runtime for a Windows desktop agent (C#, .NET, MCP), on standby until scheduled jobs or conversations trigger it, with an approval ladder users can relax for more autonomy; piloted to automate manual work for up to 10 people.',
+      'Contributed to data quality and standardization in a ~3.8 TB / ~25B-row BigQuery medallion lakehouse (288 bronze tables; 31 gold tables with ~30M rows), documenting 15+ previously undocumented tables so downstream AI agents get richer context.',
     ],
   },
   {
@@ -59,7 +59,7 @@ export const timeline: TimelineItem[] = [
     logo: '/logos/pm-accelerator-mask.png',
     logoColor: '#fd6802',
     logoHoverInk: true,
-    period: 'Jun 2026 – Aug 2026',
+    period: '06/2026 – 08/2026',
     location: 'Remote (Miami, FL, USA)',
     description:
       'U.S. AI product accelerator. Selected for Cohort 9 of its AI Engineer program, building an AI college-admissions advisor in an 8-contributor international team.',
@@ -76,8 +76,8 @@ export const timeline: TimelineItem[] = [
     org: 'Jacto',
     logo: '/logos/jacto.svg',
     logoColor: '#f25c1a',
-    period: 'Nov 2024 – Jun 2026',
-    location: 'Pompeia, Brazil',
+    period: '11/2024 – 06/2026',
+    location: 'Pompeia-SP, Brazil (Hybrid)',
     description:
       'Global agricultural machinery manufacturer with 5,000+ employees and presence in 100+ countries.',
     highlights: [
@@ -94,8 +94,8 @@ export const timeline: TimelineItem[] = [
     org: 'CIAg (Grupo Jacto)',
     logo: '/logos/ciag.svg',
     logoColor: '#062d63',
-    period: 'Feb 2024 – Oct 2024',
-    location: 'Pompeia, Brazil',
+    period: '02/2024 – 10/2024',
+    location: 'Pompeia-SP, Brazil (Hybrid)',
     description:
       'Agro-innovation center of Grupo Jacto; Synapse is its applied-AI program for faculty and students.',
     highlights: [
@@ -106,11 +106,11 @@ export const timeline: TimelineItem[] = [
   {
     kind: 'education',
     role: 'Technologist Degree in Big Data for Agribusiness',
-    org: 'Fatec Shunji Nishimura, Pompeia, São Paulo',
+    org: 'Fatec Shunji Nishimura',
     logo: '/logos/fatec.svg',
     logoColor: 'rgb(58,84,97)',
-    period: 'Jan 2024 – Dec 2026',
-    location: 'Pompeia, Brazil',
+    period: '01/2024 – 12/2026',
+    location: 'Pompeia-SP, Brazil',
     description:
       'A public applied-technology degree. Coursework covers machine learning, artificial intelligence, data structures, databases (SQL and NoSQL), APIs and microservices, cloud architecture, and statistics.',
     highlights: [
