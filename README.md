@@ -239,5 +239,5 @@ See [ADR-0010](docs/adr/0010-security-hardening.md) for the rationale.
 Developed by **Lucas Gonçalves**.
 
 - **Email:** [lucassg2015@gmail.com](mailto:lucassg2015@gmail.com)
-- **LinkedIn:** [linkedin.com/in/lucas-gonçalvessz](https://www.linkedin.com/in/lucas-gon%C3%A7alvessz/)
+- **LinkedIn:** [linkedin.com/in/lucas-goncalvessz](https://www.linkedin.com/in/lucas-goncalvessz/)
 - **GitHub:** [github.com/LukeSantossz](https://github.com/LukeSantossz)

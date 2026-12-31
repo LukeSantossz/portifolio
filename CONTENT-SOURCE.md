@@ -97,7 +97,7 @@ repository saying otherwise was stale.
 | `availability` | Marília, Brazil (GMT-3) · Remote · Open to international |
 | `email` | lucassg2015@gmail.com |
 | `github` | https://github.com/LukeSantossz |
-| `linkedin` | https://www.linkedin.com/in/lucas-gonçalvessz/ |
+| `linkedin` | https://www.linkedin.com/in/lucas-goncalvessz/ |
 
 `headline` stays as published. It states the work and claims nothing, which is what a hero
 line should do, and the agriculture anchor is the differentiator no other candidate in the
