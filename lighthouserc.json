@@ -2,7 +2,13 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "url": [
+        "/",
+        "/404.html",
+        "/blog/",
+        "/blog/a-rag-agent-that-knows-when-it-is-unsure/"
+      ]
     },
     "assert": {
       "assertions": {
