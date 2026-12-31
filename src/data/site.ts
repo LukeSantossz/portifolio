@@ -7,7 +7,7 @@
  * — see README for both methods. Do not invent a token: leave the literal
  * empty until you actually have one from Search Console / Bing Webmaster Tools.
  */
-const GOOGLE_SITE_VERIFICATION_FALLBACK = '';
+const GOOGLE_SITE_VERIFICATION_FALLBACK = 'eafSlGImU7zsPeN1OsrsNxQP5UkesB7q2nMi6A5IyIQ';
 const BING_SITE_VERIFICATION_FALLBACK = '';
 
 /**

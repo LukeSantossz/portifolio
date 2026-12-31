@@ -114,7 +114,7 @@ export const timeline: TimelineItem[] = [
     description:
       'A public applied-technology degree. Coursework covers machine learning, artificial intelligence, data structures, databases (SQL and NoSQL), APIs and microservices, cloud architecture, and statistics.',
     highlights: [
-      'Certifications: Certified AI Engineer, PM Accelerator (2026) · Google Foundations of Cybersecurity (08/2026) · Introduction to Android Mobile Application Development, Meta (01/2026).',
+      'Certifications: Google Foundations of Cybersecurity (08/2026) · Introduction to Android Mobile Application Development, Meta (01/2026).',
       'Co-authored a paper accepted and presented as a poster at the 17th International Conference on Precision Agriculture and the 11th ConBAP, Porto Alegre, 07/2026 (abstract #14064).',
       'Volunteer researcher on a FAPESP-funded research project (grant 2024/00985-1), the state research foundation of São Paulo.',
       'Placed 3rd out of more than 1,300 entries at the 16th FETEPS 2025, a large state science and technology fair.',
