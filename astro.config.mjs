@@ -49,7 +49,7 @@ const HOME_SOURCES = [
   'src/data/skills.ts',
   'src/content/projects',
 ];
-const BLOG_INDEX_SOURCES = ['src/pages/blog/index.astro', 'src/content/blog'];
+const BLOG_INDEX_SOURCES = ['src/pages/blog/index.astro', 'src/content/blog', 'src/data/blog.ts'];
 
 /** @param {string | URL} url */
 function lastmodForUrl(url) {
