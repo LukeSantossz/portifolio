@@ -1,0 +1,113 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SubpageHeader from '../../components/layout/SubpageHeader.astro';
+import Footer from '../../components/layout/Footer.astro';
+import MobileActionBar from '../../components/layout/MobileActionBar.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { site } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const project = await getEntry('projects', data.projectId);
+if (!project) throw new Error(`projects/${data.projectId} entry not found for case "${entry.id}"`);
+
+const pageTitle = `${data.title} case study · ${site.name}`;
+const ogImage = `/images/og/${entry.id}-og-v1.png`;
+
+const sections = [
+  { heading: 'Problem', body: data.problem },
+  { heading: 'Context', body: data.context },
+  { heading: 'What I built', body: data.whatIBuilt },
+];
+---
+
+<Layout title={pageTitle} description={data.lead} tabTitle={pageTitle} image={ogImage} imageAlt={project.data.imageAlt}>
+  <SubpageHeader />
+  <main id="main" class="min-h-screen text-slate">
+    <article class="mx-auto max-w-6xl px-6 py-12 md:py-24">
+      <a href="/#work" class="inline-flex min-h-11 items-center text-caption text-slate hover:text-ink">← Back to work</a>
+
+      <p class="mt-8">
+        <span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{data.kind}</span>
+      </p>
+      <h1 class="mt-4 text-display font-extrabold leading-[1.05] tracking-tight text-ink">{data.title}</h1>
+      <p class="mt-6 max-w-[68ch] text-base leading-[1.6] text-slate">{data.lead}</p>
+
+      <div class="mt-16 space-y-12">
+        {sections.map(({ heading, body }) => body && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">{heading}</h2>
+            <p class="mt-4 max-w-[68ch] text-base leading-[1.6] text-slate">{body}</p>
+          </section>
+        ))}
+
+        {data.stack.length > 0 && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">Stack</h2>
+            <ul class="mt-4 flex max-w-[68ch] flex-wrap gap-2">
+              {data.stack.map((tool) => <li class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{tool}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {data.howItWorks && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">How it works</h2>
+            <ol class="mt-4 max-w-[68ch] list-decimal space-y-2 pl-6 text-base leading-[1.6] text-slate">
+              {data.howItWorks.steps.map((step) => <li>{step}</li>)}
+            </ol>
+            {data.howItWorks.note && <p class="mt-4 max-w-[68ch] text-base leading-[1.6] text-slate">{data.howItWorks.note}</p>}
+          </section>
+        )}
+
+        {data.results && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">Results</h2>
+            <p class="mt-4 max-w-[68ch] text-base leading-[1.6] text-slate">{data.results}</p>
+          </section>
+        )}
+
+        {data.links.length > 0 && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">Links</h2>
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              {data.links.map((link) => {
+                const icon = !link.external ? 'arrow-right' : link.label === 'Repo' ? 'github' : 'external';
+                return (
+                  <a
+                    href={link.url}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    class="btn btn-ghost text-caption"
+                  >
+                    <Icon name={icon} size={14} />
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+            {data.links.filter((link) => link.note).map((link) => (
+              <p class="mt-3 max-w-[68ch] text-caption text-slate">{link.note}</p>
+            ))}
+          </section>
+        )}
+
+        {data.whatNext && (
+          <section>
+            <h2 class="text-heading font-bold tracking-[-0.01em] text-ink">What I would do next</h2>
+            <p class="mt-4 max-w-[68ch] text-base leading-[1.6] text-slate">{data.whatNext}</p>
+          </section>
+        )}
+      </div>
+    </article>
+  </main>
+  <Footer />
+  <div aria-hidden="true" class="md:hidden" style="height: calc(3rem + env(safe-area-inset-bottom));"></div>
+  <MobileActionBar />
+</Layout>

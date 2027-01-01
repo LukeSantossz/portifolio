@@ -92,4 +92,46 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { projects, blog };
+/**
+ * Case-study pages at `/work/<slug>/`. One entry per featured project that
+ * earns a full write-up (not every `projects` record gets one). `projectId`
+ * points back at the matching `projects` entry, so the case page can reuse
+ * its cover `imageAlt` and the homepage card can link to the right case.
+ */
+const cases = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
+  schema: z.object({
+    title: z.string(),
+    // The matching entry id in the `projects` collection.
+    projectId: z.string(),
+    kind: z.enum(['Research', 'Personal']),
+    // One-line lead under the title; also the page's meta description.
+    lead: z.string(),
+    problem: z.string().optional(),
+    context: z.string().optional(),
+    whatIBuilt: z.string().optional(),
+    stack: z.array(z.string()).default([]),
+    howItWorks: z
+      .object({
+        steps: z.array(z.string()),
+        // Trailing note after the numbered steps, when one is needed.
+        note: z.string().optional(),
+      })
+      .optional(),
+    results: z.string().optional(),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          // Internal links (e.g. a blog post) open in the same tab.
+          external: z.boolean().default(true),
+          note: z.string().optional(),
+        }),
+      )
+      .default([]),
+    whatNext: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, blog, cases };
