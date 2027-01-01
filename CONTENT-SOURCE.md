@@ -83,6 +83,9 @@ retracted figures honestly: 28.5 times rather than 42, the 0.887 against 0.584 p
 four withdrawn weather metrics, and no soil accuracy claim. The earlier note in the career
 repository saying otherwise was stale.
 
+(Historical note: the published retrained model, Luke254/twitter-roberta-emotion, now reaches
+0.882 macro F1 on the 2,000-example test set, +51.0% over the 0.584 baseline.)
+
 ---
 
 ## Section one: Header
@@ -126,7 +129,7 @@ seoDescription:
 | Value | Defended by |
 |---|---|
 | 3rd of 1,300+ | 16th FETEPS 2025, paper at ICPA/ConBAP 2026 |
-| +51.9% | 0.887 macro F1 against a 0.584 frozen-features baseline |
+| +51.0% | 0.882 macro F1 against a 0.584 frozen-features baseline |
 | 372 tests | 89.8% branch coverage on the FAPESP-funded agent |
 
 ---
@@ -200,8 +203,8 @@ elsewhere on the site, so adding the block duplicates rather than extends.
    percent in 2026**, closing June 2026 at zero against a 6 percent Six Sigma target, which
    removed recurring freight costs across a network of more than 150 dealerships.
 
-3. **Improved sentiment classification to 0.887 macro F1 against a 0.584 frozen-features
-   baseline**, a 51.9 percent relative gain concentrated in the rarest classes, reached by
+3. **Improved sentiment classification to 0.882 macro F1 against a 0.584 frozen-features
+   baseline**, a 51.0 percent relative gain concentrated in the rarest classes, reached by
    per-class error analysis after the first fine-tuning run came out worse than its starting
    point.
 
@@ -340,7 +343,7 @@ edit. Listed here for completeness, with the headline number each one defends.
 |---|---|---|
 | SmartB100 | 372 tests, 89.8% coverage | LLM agents and RAG |
 | VisioSoil | 3rd of 1,300+ | Computer vision |
-| tweet-sentiment-analysis | +51.9% macro F1, 28.5 times faster preprocessing | NLP and LLMs |
+| tweet-sentiment-analysis | +51.0% macro F1, 28.5 times faster preprocessing | NLP and LLMs |
 | weather-forecast | 1e-6 browser parity, four metrics self-retracted | Data engineering and MLOps |
 | AutoMQ | PR #3261 merged, 157 lines of tests for a 6-line fix | Distributed systems and open source |
 
@@ -460,6 +463,9 @@ minimal, which the current implementation already does.
    are not committed by repository convention. It now appears in the hero proof strip, in the
    About copy and in a case study. Re-running notebook 06 and committing the evidence closes
    the only headline number on this site that cannot be re-opened by a reader.
+
+   (Historical note: the published retrained model, Luke254/twitter-roberta-emotion, now reaches
+   0.882 macro F1 on the 2,000-example test set, +51.0% over the 0.584 baseline.)
 
 6. **The Unipac block claims more than its declared period supports.** The role reads
    "Sep 2026 to Present" and the highlights carry 20+ applications generated end to end,

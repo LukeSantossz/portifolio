@@ -546,7 +546,7 @@ condensed from each project's own `result` field (business/user outcome, not a t
 
 - SmartB100: "Domain gate calibrated to 96.7% TPR at 3.3% FPR, and a confidence layer that gives every answer a 0 to 1 trust score on local open-weight models." (corrected post-review, see "Follow-up corrections" below — the original wording led with the "shipped disabled by default" caveat in the row a hiring reader sees first.)
 - VisioSoil: "Version v2.0.0 ships the full offline capture, classify and store workflow."
-- tweet-sentiment-analysis: "The pivot after a failed fine-tuning run delivered a 51.9% relative F1 gain concentrated in the rarest categories, plus a 4.1x faster Rust cleaning tool."
+- tweet-sentiment-analysis: "The pivot after a failed fine-tuning run delivered a 51.9% relative F1 gain concentrated in the rarest categories, plus a 4.1x faster Rust cleaning tool." (Historical note: the published retrained model, Luke254/twitter-roberta-emotion, now reaches 0.882 macro F1 on the 2,000-example test set, +51.0% over the 0.584 baseline.)
 - weather-forecast: "After withdrawing the leak-inflated metrics, the leak-free rerun reaches 0.27°C RMSE against 0.73 for ARIMA, with the anomaly checker shipping entirely client-side."
 - my-framework: "v0.8.0 ships as stamped binaries for five platforms, and mf check runs all seven gates against the repository itself on a fresh clone."
 

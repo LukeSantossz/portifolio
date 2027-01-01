@@ -16,7 +16,7 @@ evaluation: "The gates judge artifacts, not processes, because only the first is
 retrospective: "Still in development: mf init adopts the harness, not the forge, so .github templates are copied by hand."
 stack: ["Go 1.26", "TOML", "Markdown", "GitHub Actions"]
 repoUrl: "https://github.com/LukeSantossz/my-framework"
-demoUrl: ""
+demoUrl: "https://huggingface.co/spaces/Luke254/my-framework-demo"
 featured: true
 order: 5
 ---
