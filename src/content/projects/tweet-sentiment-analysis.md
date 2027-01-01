@@ -13,6 +13,9 @@ alternatives: "The tempting move after a bad result is to keep adjusting the lea
 result: "After the pivot to 6-class emotion classification, the fine-tuned RoBERTa reaches 0.882 macro F1 against a frozen-features baseline at 0.584 on the 2,000-row dair-ai/emotion test split, a 51.0 percent relative gain concentrated in the rarest emotions, confirmed with a controlled ablation rather than assumed. The Rust cleaning tool runs 4.1 times faster than the Python version at a million tweets, 2.832 seconds down to 0.694. The failed run stays visible under a release tag rather than deleted."
 evaluation: "Macro F1 weights every category equally regardless of frequency, which is why the gain concentrates in the rarest ones. One preprocessing contract is shared by the training tokenizer, the baseline, batch inference and the Rust tool, with byte-identical fixtures in both languages, so none of the four can drift apart unnoticed."
 retrospective: "Training outputs are not committed, so reported scores rest on recorded runs, not reopenable artifacts."
+image: "./covers/tweet-sentiment-analysis-cover.png"
+imageAlt: "tweet-sentiment-analysis: Six-class emotion classification with a fine-tuned Twitter-RoBERTa."
+logo: "/logos/projects/tweet-sentiment-analysis-symbol.svg"
 stack: ["Python", "Rust", "HuggingFace Transformers", "RoBERTa", "Polars", "Rayon", "scikit-learn", "PyTorch"]
 repoUrl: "https://github.com/LukeSantossz/tweet-sentiment-analysis"
 demoUrl: "https://huggingface.co/spaces/Luke254/tweet-emotion-classifier"

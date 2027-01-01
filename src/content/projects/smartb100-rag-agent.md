@@ -14,6 +14,9 @@ alternatives: "A binary hallucination flag was quicker, but it tells the reader 
 result: "Embedding, retrieval and answering all run on local open-weight models. When the optional confidence layer is enabled, every answer also carries a 0 to 1 trust score and the agent refuses questions outside its domain. The calibration evidence is committed as a fixture, and the codebase is tested and checked in CI, so a safety default cannot drift unnoticed."
 evaluation: "The headline measures the test suite, not the answers. The 90 percent is line coverage of the modules listed for measurement; the CI gate itself sits at 23 percent, with the evaluation, UI and database packages outside the measured scope. No answer-quality score appears anywhere in this record, because the evaluation harness has never been run. What is measured against data is the calibration: 120 labeled questions, twelve instrumented runs."
 retrospective: "The confidence check still defaults to a hosted verifier, so a fully local run needs switching providers explicitly."
+image: "./covers/smartb100-cover.png"
+imageAlt: "SmartB100: Agentic RAG for soil fertility, a FAPESP volunteer research prototype."
+logo: "/logos/projects/smartb100-symbol.svg"
 stack: ["Python 3.12", "FastAPI", "Qdrant", "Ollama", "LangGraph", "Docker", "GitHub Actions", "pytest / mypy --strict"]
 repoUrl: "https://github.com/LukeSantossz/sb100_agents"
 demoUrl: ""

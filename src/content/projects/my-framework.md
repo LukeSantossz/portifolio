@@ -14,6 +14,9 @@ approach: "I built mf, a single Go binary, plus versioned Markdown standards. Th
 result: "v0.8.0 ships as stamped binaries for five platforms (Linux, macOS and Windows) under one SHA256SUMS, and mf check runs all seven gates against the repository itself on a fresh clone. CI tests it across all three platforms, building real repositories on disk and running real git rather than mocking it."
 evaluation: "The gates judge artifacts, not processes, because only the first is reliable without a model. Reviewer provenance is recorded per branch, so the cross-provider claim resolves to verified, declared or unknown rather than being assumed."
 retrospective: "Still in development: mf init adopts the harness, not the forge, so .github templates are copied by hand."
+image: "./covers/my-framework-cover.png"
+imageAlt: "my-framework: Go CLI with 7 deterministic quality gates for spec-first development."
+logo: "/logos/projects/my-framework-symbol.svg"
 stack: ["Go 1.26", "TOML", "Markdown", "GitHub Actions"]
 repoUrl: "https://github.com/LukeSantossz/my-framework"
 demoUrl: "https://huggingface.co/spaces/Luke254/my-framework-demo"

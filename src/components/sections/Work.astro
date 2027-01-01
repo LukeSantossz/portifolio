@@ -16,12 +16,18 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 >
   <ol class="column-rule mt-12" data-index>
     {projects.map((project, position) => (
-      <ProjectRecord data={project.data} position={position + 1} />
+      <ProjectRecord data={project.data} position={position + 1} id={project.id} />
     ))}
   </ol>
 </Section>
 
 <script>
+  // A share route (e.g. /projects/visiosoil/) redirects here with the
+  // project's record id as the URL hash, so the visitor lands open on the
+  // right case instead of a collapsed list.
+  const hashTarget = location.hash && document.getElementById(location.hash.slice(1));
+  if (hashTarget instanceof HTMLDetailsElement) hashTarget.open = true;
+
   const index = document.querySelector<HTMLElement>('[data-index]');
 
   if (index) {

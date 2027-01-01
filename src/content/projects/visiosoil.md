@@ -13,6 +13,9 @@ alternatives: "A cloud service classifying on a server was simpler, but it fails
 result: "The project placed 3rd out of more than 1,300 entries at the 16th FETEPS 2025, the Centro Paula Souza technology fair, and the paper was accepted and presented as a poster at the 17th ICPA and 11th ConBAP in Porto Alegre, 07/2026. Version v3.0.0 ships the offline capture, classify and store workflow, tested and checked in CI."
 evaluation: "Verification covers the current descriptor-based classifier with 992 Dart tests and 810 Python tests, including image resampling that is byte-for-byte identical to Pillow. An 8-job CI pipeline checks the implementation, and 28 ADRs document engineering decisions. These are engineering checks, while the competition placement and conference poster are external recognition; none is a measure of classifier accuracy."
 retrospective: "The delivered photo archive was not shot on a fixed rig, with scale varying by 2.6x across images."
+image: "./covers/visiosoil-cover.png"
+imageAlt: "VisioSoil: Estimates soil texture from a photo on an A4 sheet."
+logo: "/logos/projects/visiosoil-symbol.svg"
 stack: ["Flutter", "Dart", "scikit-learn", "Riverpod", "Drift/SQLite"]
 repoUrl: "https://github.com/LukeSantossz/visiosoil-app"
 demoUrl: ""

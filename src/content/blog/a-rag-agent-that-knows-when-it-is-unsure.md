@@ -4,6 +4,8 @@ description: Retrieval-augmented generation is easy to demo and hard to trust. H
 pubDate: 2026-06-24
 tags: ['RAG', 'LLM', 'Evaluation']
 draft: false
+ogImage: "/images/og/smartb100-og-v1.png"
+ogImageAlt: "SmartB100: Agentic RAG for soil fertility, a FAPESP volunteer research prototype."
 ---
 
 Most retrieval-augmented generation (RAG) demos answer every question with the

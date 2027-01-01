@@ -9,7 +9,7 @@ import { glob } from 'astro/loaders';
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     tagline: z.string(),
     // One-line outcome shown in the collapsed index row, condensed from
@@ -37,9 +37,18 @@ const projects = defineCollection({
     retrospective: z.string().optional(), // 6. Retrospective: known limits / trade-offs
     // Forward-looking "what's next" line, mirrored from each repo's roadmap.
     roadmap: z.string().optional(),
-    // Optional banner image, referenced as "/images/projects/<file>". Currently
-    // unused: the index rows are typographic and render no artwork.
-    image: z.string().optional(),
+    // Cover banner shown inside the expanded case record, relative to this
+    // file (e.g. "./covers/visiosoil-cover.png"). Processed by the Astro
+    // image pipeline, so it is optional here and only required for the
+    // projects that ship one.
+    image: image().optional(),
+    // Describes what the cover image shows: the project name and the
+    // sentence printed on it, transcribed verbatim. Reused for the OG/social
+    // image alt text on the project's share route.
+    imageAlt: z.string().optional(),
+    // Public path to the project's brand mark (light-background SVG symbol),
+    // rendered next to the title in the index row. e.g. "/logos/projects/visiosoil-symbol.svg".
+    logo: z.string().optional(),
     stack: z.array(z.string()),
     // Accept a valid URL or an empty string (so unused links can stay in place).
     repoUrl: z.union([z.string().url(), z.literal('')]).optional(),
@@ -75,6 +84,11 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     // A draft is excluded from the section, the index, and the built routes.
     draft: z.boolean().default(false),
+    // Overrides the generic site share card for a post that writes up one
+    // specific project (e.g. "/images/og/smartb100-og-v1.png"). Omit to use
+    // the site default.
+    ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
   }),
 });
 

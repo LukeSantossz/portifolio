@@ -20,6 +20,15 @@ interface Props {
   // BlogPosting headline when type is 'article': the post title alone, not
   // `title` (which carries the " · {site.name}" tab/OG suffix).
   headline?: string;
+  // Per-page social share image, for a project-specific OG/Twitter card
+  // (e.g. the SmartB100 post, or a /projects/<slug>/ share route). Defaults
+  // to the site's generic card.
+  image?: string;
+  imageAlt?: string;
+  // When set, the page redirects there immediately (a share route: crawlers
+  // still read the OG tags above from this URL, real visitors land on the
+  // linked content instead of a bare redirect page).
+  redirectTo?: string;
 }
 
 const {
@@ -29,9 +38,12 @@ const {
   type = 'website',
   publishedTime,
   headline,
+  image = site.ogImage,
+  imageAlt = `${site.name}, ${site.role}`,
+  redirectTo,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImageUrl = new URL(site.ogImage, Astro.site);
+const ogImageUrl = new URL(image, Astro.site);
 const profileImageUrl = new URL('/images/profile.jpg', Astro.site);
 const siteUrl = Astro.site?.href ?? canonical.href;
 
@@ -101,6 +113,7 @@ const blogPostingSchema =
     <!-- Browser UI tint: the canvas, the site's one background. -->
     <meta name="theme-color" content="#f2f3f5" />
     <meta name="generator" content={Astro.generator} />
+    {redirectTo && <meta http-equiv="refresh" content={`0;url=${redirectTo}`} />}
 
     <!-- Search engine ownership verification. Unset by default: no token is
          registered yet. Set PUBLIC_GOOGLE_SITE_VERIFICATION /
@@ -119,7 +132,7 @@ const blogPostingSchema =
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta property="og:image:alt" content={imageAlt} />
     {type === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
     )}

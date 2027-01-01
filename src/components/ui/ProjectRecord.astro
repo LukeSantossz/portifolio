@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-interface Props { data: CollectionEntry<'projects'>['data']; position: number; }
-const { data, position } = Astro.props;
+interface Props { data: CollectionEntry<'projects'>['data']; position: number; id: string; }
+const { data, position, id } = Astro.props;
 const kind = data.kind === 'research' ? 'Research' : data.kind === 'professional' ? 'Thesis' : 'Personal';
 const moves = [
   { label: 'Problem', body: data.problem },
@@ -13,13 +14,35 @@ const moves = [
 ].filter((move): move is { label: string; body: string } => Boolean(move.body));
 ---
 <li>
-  <details class="index-row" data-record>
-    <summary class="grid cursor-pointer grid-cols-1 items-start gap-4 px-0 py-6 md:grid-cols-[minmax(0,1fr)_200px_auto] md:items-center">
+  <details class="index-row" data-record id={`project-${id}`}>
+    <summary class:list={['grid cursor-pointer grid-cols-1 items-start gap-4 px-0 py-6 md:grid-cols-[minmax(0,1fr)_200px_auto]', { 'md:items-center': !data.image }]}>
       <span class="grid grid-cols-[24px_1fr] gap-3">
         <span class="pt-1 font-mono text-caption text-slate" aria-hidden="true">{String(position).padStart(2, '0')}</span>
         <span>
-          <span class="flex flex-wrap items-center gap-3"><span class="text-base font-bold tracking-tight text-ink">{data.title}</span><span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{kind}</span></span>
+          <span class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-3">
+              {data.logo && <img src={data.logo} width="20" height="20" alt="" aria-hidden="true" class="shrink-0" />}
+              <span class="text-base font-bold tracking-tight text-ink">{data.title}</span>
+            </span>
+            <span class="border border-hairline px-2 py-1 font-mono text-caption text-slate">{kind}</span>
+          </span>
           <span class="mt-2 block max-w-[65ch] text-base leading-[1.6] text-slate">{data.outcome ?? data.tagline}</span>
+          {data.image && (
+            <span class="mt-4 block border border-hairline md:max-w-xl">
+              <Picture
+                src={data.image}
+                formats={['avif', 'webp']}
+                alt={data.imageAlt ?? `${data.title} case study cover`}
+                width={1200}
+                height={630}
+                widths={[400, 576, 800, 1200]}
+                sizes="(min-width: 768px) 576px, 100vw"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full"
+              />
+            </span>
+          )}
           {
             (data.repoUrl || data.demoUrl || data.skillUrl || data.pageUrl) && (
               <span class="record-links mt-3 flex flex-wrap gap-x-5 gap-y-2">
