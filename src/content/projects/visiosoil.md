@@ -16,6 +16,7 @@ retrospective: "The delivered photo archive was not shot on a fixed rig, with sc
 stack: ["Flutter", "Dart", "scikit-learn", "Riverpod", "Drift/SQLite"]
 repoUrl: "https://github.com/LukeSantossz/visiosoil-app"
 demoUrl: ""
+pageUrl: "https://lukesantossz.github.io/visiosoil-app/"
 period: "2025 – 2026"
 featured: true
 order: 2

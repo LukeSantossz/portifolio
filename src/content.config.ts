@@ -47,6 +47,9 @@ const projects = defineCollection({
     // External listing where this project is published as a reusable skill/integration
     // (e.g. an agent marketplace). Rendered as an extra record link when present.
     skillUrl: z.union([z.string().url(), z.literal('')]).optional(),
+    // Informative project page (e.g. a GitHub Pages site), distinct from an
+    // interactive demo. Rendered as an extra record link when present.
+    pageUrl: z.union([z.string().url(), z.literal('')]).optional(),
     period: z.string().optional(),
     // Higher featured + lower order shows first.
     featured: z.boolean().default(false),

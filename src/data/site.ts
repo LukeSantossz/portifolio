@@ -74,6 +74,7 @@ export const site = {
   email: 'lucassg2015@gmail.com',
   github: 'https://github.com/LukeSantossz',
   linkedin: 'https://www.linkedin.com/in/lucas-goncalvessz/',
+  huggingface: 'https://huggingface.co/Luke254',
 
   // --- Assets ---------------------------------------------------------------
   resumePath: '/Lucas_Goncalves_CV.pdf', // resume served from public/Lucas_Goncalves_CV.pdf; vercel.json redirects the old /my_resume.pdf path here
