@@ -6,6 +6,10 @@ import { sections } from '../../data/sections.ts';
 
 /** Index order is editorial: the `order` field in each Markdown file. */
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+/** Maps a `projects` entry id to its `/work/<slug>/` case page, when one exists. */
+const cases = await getCollection('cases');
+const caseSlugByProjectId = new Map(cases.map((entry) => [entry.data.projectId, entry.id]));
 ---
 
 <Section
@@ -16,7 +20,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 >
   <ol class="column-rule mt-12" data-index>
     {projects.map((project, position) => (
-      <ProjectRecord data={project.data} position={position + 1} id={project.id} />
+      <ProjectRecord data={project.data} position={position + 1} id={project.id} caseSlug={caseSlugByProjectId.get(project.id)} />
     ))}
   </ol>
 </Section>

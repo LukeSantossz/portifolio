@@ -2,8 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-interface Props { data: CollectionEntry<'projects'>['data']; position: number; id: string; }
-const { data, position, id } = Astro.props;
+interface Props { data: CollectionEntry<'projects'>['data']; position: number; id: string; caseSlug?: string; }
+const { data, position, id, caseSlug } = Astro.props;
 const kind = data.kind === 'research' ? 'Research' : data.kind === 'professional' ? 'Thesis' : 'Personal';
 const moves = [
   { label: 'Problem', body: data.problem },
@@ -44,8 +44,9 @@ const moves = [
             </span>
           )}
           {
-            (data.repoUrl || data.demoUrl || data.skillUrl || data.pageUrl) && (
+            (data.repoUrl || data.demoUrl || data.skillUrl || data.pageUrl || caseSlug) && (
               <span class="record-links mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {caseSlug && <a href={`/work/${caseSlug}/`} class="btn btn-ghost text-caption"><Icon name="arrow-right" size={14} />Read case study</a>}
                 {data.repoUrl && <a href={data.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="github" size={14} />Repo</a>}
                 {data.demoUrl && <a href={data.demoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="external" size={14} />Demo</a>}
                 {data.pageUrl && <a href={data.pageUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-caption"><Icon name="external" size={14} />Project page</a>}
