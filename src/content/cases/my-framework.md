@@ -3,7 +3,7 @@ title: "my-framework"
 projectId: "my-framework"
 kind: "Personal"
 lead: "A Go command-line tool, mf, that checks AI coding agents against written development standards."
-problem: "Writing development standards is easy. Getting an AI coding agent to read them, follow them and be checked against them is harder."
+problem: "Writing development standards is easy. Getting an AI coding agent to follow them, and checking that it did, is harder."
 context: "my-framework is a personal project released under the MIT license, and v0.8.0 is the current release. It has two parts: a single Go binary, mf, and versioned Markdown standards. The standards can also be used on their own, as a submodule, without the binary."
 whatIBuilt: "I built mf and the standards it reads. The binary runs three review roles, internal, cross-provider and pull request, and each role is a chain of backends chosen in configuration. Seven deterministic gates check the repository without calling a model: spec, commit, branch, docs, records, agents and design. The gates run in CI, in a pre-push hook and in a commit-msg hook, and all three fail closed: a gate that cannot find its runner says so and stops."
 stack: ["Go 1.26", "TOML", "Markdown", "GitHub Actions"]

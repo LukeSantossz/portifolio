@@ -14,7 +14,7 @@ howItWorks:
     - "The descriptor classifier scores the patches in Dart, in a separate isolate, and returns a texture class."
     - "The record, the photo and the location are saved in SQLite on the device. History, comparison and CSV export read from that local store."
   note: "The classifier reaches the app through one file, assets/models/spec.json, written by the Python side that fits it."
-results: "The project placed 3rd out of more than 1,300 entries at the 16th FETEPS 2025, the Centro Paula Souza technology fair. I co-authored the paper, which was accepted and presented as a poster at the 17th ICPA and 11th ConBAP in Porto Alegre, in 07/2026. Version v3.0.0 ships the offline capture, classify and store workflow."
+results: "The project placed 3rd out of more than 1,300 entries at the 16th FETEPS 2025, the Centro Paula Souza technology fair. I co-authored the paper, which was accepted and presented as a poster at the 17th ICPA and 11th ConBAP in Porto Alegre, 07/2026. Version v3.0.0 ships the offline capture, classify and store workflow."
 links:
   - label: "Project page"
     url: "https://lukesantossz.github.io/visiosoil-app/"
